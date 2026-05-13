@@ -13,35 +13,39 @@ export async function runTasksWithConcurrency<T>(params: {
   }
 
   const resolvedLimit = Math.max(1, Math.min(limit, tasks.length));
-  const results: T[] = Array.from({ length: tasks.length });
+  const results: T[] = new Array(tasks.length);
   let next = 0;
   let firstError: unknown = undefined;
   let hasError = false;
 
-  const workers = Array.from({ length: resolvedLimit }, async () => {
-    while (true) {
-      if (errorMode === "stop" && hasError) {
-        return;
-      }
-      const index = next;
-      next += 1;
-      if (index >= tasks.length) {
-        return;
-      }
-      try {
-        results[index] = await tasks[index]();
-      } catch (error) {
-        if (!hasError) {
-          firstError = error;
-          hasError = true;
-        }
-        onTaskError?.(error, index);
-        if (errorMode === "stop") {
+  // Optimized worker initialization (new Array + for loop is faster than Array.from)
+  const workers = new Array(resolvedLimit);
+  for (let i = 0; i < resolvedLimit; i++) {
+    workers[i] = (async () => {
+      while (true) {
+        if (errorMode === "stop" && hasError) {
           return;
         }
+        const index = next;
+        next += 1;
+        if (index >= tasks.length) {
+          return;
+        }
+        try {
+          results[index] = await tasks[index]();
+        } catch (error) {
+          if (!hasError) {
+            firstError = error;
+            hasError = true;
+          }
+          onTaskError?.(error, index);
+          if (errorMode === "stop") {
+            return;
+          }
+        }
       }
-    }
-  });
+    })();
+  }
 
   await Promise.allSettled(workers);
   return { results, firstError, hasError };
