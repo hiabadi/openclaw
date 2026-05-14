@@ -524,6 +524,7 @@ export function renderChatMobileToggle(state: AppViewState) {
               }}
               aria-pressed=${showThinking}
               title=${t("chat.thinkingToggle")}
+              aria-label=${t("chat.thinkingToggle")}
             >
               ${icons.brain}
             </button>
@@ -540,6 +541,7 @@ export function renderChatMobileToggle(state: AppViewState) {
               }}
               aria-pressed=${showToolCalls}
               title=${t("chat.toolCallsToggle")}
+              aria-label=${t("chat.toolCallsToggle")}
             >
               ${toolCallsIcon}
             </button>
@@ -556,6 +558,7 @@ export function renderChatMobileToggle(state: AppViewState) {
               }}
               aria-pressed=${focusActive}
               title=${t("chat.focusToggle")}
+              aria-label=${t("chat.focusToggle")}
             >
               ${focusIcon}
             </button>
@@ -566,6 +569,11 @@ export function renderChatMobileToggle(state: AppViewState) {
               }}
               aria-pressed=${hideCron}
               title=${hideCron
+                ? hiddenCronCount > 0
+                  ? t("chat.showCronSessionsHidden", { count: String(hiddenCronCount) })
+                  : t("chat.showCronSessions")
+                : t("chat.hideCronSessions")}
+              aria-label=${hideCron
                 ? hiddenCronCount > 0
                   ? t("chat.showCronSessionsHidden", { count: String(hiddenCronCount) })
                   : t("chat.showCronSessions")
