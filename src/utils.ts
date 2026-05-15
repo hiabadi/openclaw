@@ -15,7 +15,7 @@ export async function ensureDir(dir: string) {
 }
 
 export function clampNumber(value: number, min: number, max: number): number {
-  return Math.max(min, Math.min(max, value));
+  return value < min ? min : value > max ? max : value;
 }
 
 export function clampInt(value: number, min: number, max: number): number {
