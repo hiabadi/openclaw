@@ -1295,11 +1295,12 @@
     }
 
     if (success && button) {
-      const originalHtml = button.innerHTML;
-      button.innerHTML = "✓";
+      const originalNodes = Array.from(button.childNodes);
+      button.textContent = "✓";
       button.classList.add("copied");
       setTimeout(() => {
-        button.innerHTML = originalHtml;
+        button.textContent = "";
+        originalNodes.forEach((node) => button.appendChild(node));
         button.classList.remove("copied");
       }, 1500);
     }
