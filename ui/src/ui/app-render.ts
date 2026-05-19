@@ -1639,6 +1639,7 @@ export function renderApp(state: AppViewState) {
                         <button
                           class="btn btn--subtle btn--sm"
                           ?disabled=${dreamingLoading || state.dreamDiaryLoading}
+                          aria-label=${dreamingRefreshLoading ? t("dreaming.header.refreshing") : t("dreaming.header.refresh")}
                           @click=${refreshDreaming}
                         >
                           ${dreamingRefreshLoading
@@ -1650,6 +1651,7 @@ export function renderApp(state: AppViewState) {
                             ? "dreams__phase-toggle--on"
                             : ""}"
                           ?disabled=${dreamingLoading}
+                          aria-label=${dreamingOn ? t("dreaming.header.on") : t("dreaming.header.off")}
                           @click=${() => applyDreamingEnabled(!dreamingOn)}
                         >
                           <span class="dreams__phase-toggle-dot"></span>
