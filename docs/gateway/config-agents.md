@@ -305,6 +305,36 @@ Time format in system prompt. Default: `auto` (OS preference).
 }
 ```
 
+### `agents.defaults.envelopeTimezone`
+
+Timezone for message envelopes (`"utc"`, `"local"`, `"user"`, or an IANA timezone string). Default: `"local"`.
+
+```json5
+{
+  agents: { defaults: { envelopeTimezone: "local" } },
+}
+```
+
+### `agents.defaults.envelopeTimestamp`
+
+Include absolute timestamps in message envelopes. Default: `"on"`.
+
+```json5
+{
+  agents: { defaults: { envelopeTimestamp: "on" } }, // "on" | "off"
+}
+```
+
+### `agents.defaults.envelopeElapsed`
+
+Include elapsed time in message envelopes. Default: `"on"`.
+
+```json5
+{
+  agents: { defaults: { envelopeElapsed: "on" } }, // "on" | "off"
+}
+```
+
 ### `agents.defaults.model`
 
 ```json5
