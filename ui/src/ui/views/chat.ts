@@ -331,7 +331,8 @@ function restoreHistoryCaret(target: HTMLTextAreaElement, direction: "up" | "dow
 }
 
 function generateAttachmentId(): string {
-  return `att-${Date.now()}-${Math.random().toString(36).slice(2, 9)}`;
+  // SECURITY: CWE-338 — Replaced Math.random() with crypto.randomUUID() for secure ID generation
+  return `att-${Date.now()}-${crypto.randomUUID()}`;
 }
 
 function chatAttachmentFromFile(file: File, dataUrl: string): ChatAttachment {
