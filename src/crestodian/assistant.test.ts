@@ -6,6 +6,7 @@ import { selectCrestodianLocalPlannerBackends } from "./assistant-backends.js";
 import {
   buildCrestodianAssistantUserPrompt,
   planCrestodianCommandWithLocalRuntime,
+  planCrestodianCommandWithConfiguredModel,
   parseCrestodianAssistantPlanText,
 } from "./assistant.js";
 import type { CrestodianOverview } from "./overview.js";
@@ -281,5 +282,61 @@ describe("Crestodian assistant", () => {
     expect(firstCliCall.provider).toBe("codex-cli");
     expect(firstCliCall.model).toBe("gpt-5.5");
     expect(firstCliCall.cleanupCliLiveSessionOnRunEnd).toBe(true);
+  });
+});
+
+describe("planCrestodianCommandWithConfiguredModel", () => {
+  it("returns null when the API completion throws an error", async () => {
+    const result = await planCrestodianCommandWithConfiguredModel({
+      input: "status",
+      overview: overview({}),
+      deps: {
+        readConfigFileSnapshot: async () => ({ exists: true, valid: true, config: {} }) as any,
+        prepareSimpleCompletionModelForAgent: async () =>
+          ({
+            model: {},
+            auth: {},
+            selection: { provider: "test", modelId: "test" },
+          }) as any,
+        completeWithPreparedSimpleCompletionModel: async () => {
+          throw new Error("API down");
+        },
+      },
+    });
+    expect(result).toBeNull();
+  });
+
+  it("returns null when the config is invalid", async () => {
+    const result = await planCrestodianCommandWithConfiguredModel({
+      input: "status",
+      overview: overview({}),
+      deps: {
+        readConfigFileSnapshot: async () => ({ exists: true, valid: false }) as any,
+      },
+    });
+    expect(result).toBeNull();
+  });
+
+  it("returns null when the input is empty", async () => {
+    const result = await planCrestodianCommandWithConfiguredModel({
+      input: "   ",
+      overview: overview({}),
+      deps: {
+        readConfigFileSnapshot: async () => ({ exists: true, valid: true, config: {} }) as any,
+      },
+    });
+    expect(result).toBeNull();
+  });
+
+  it("returns null when the model preparation fails", async () => {
+    const result = await planCrestodianCommandWithConfiguredModel({
+      input: "status",
+      overview: overview({}),
+      deps: {
+        readConfigFileSnapshot: async () => ({ exists: true, valid: true, config: {} }) as any,
+        prepareSimpleCompletionModelForAgent: async () => ({ error: "No API key" }) as any,
+      },
+    });
+    expect(result).toBeNull();
   });
 });
