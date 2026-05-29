@@ -5080,6 +5080,14 @@ td.data-table-key-col {
     animation: none;
     transition: none;
   }
+
+  .cmd-palette-overlay {
+    animation: none;
+  }
+
+  .cmd-palette {
+    animation: none;
+  }
 }
 
 .agent-tools-header {
