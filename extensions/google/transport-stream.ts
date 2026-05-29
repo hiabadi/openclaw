@@ -698,7 +698,8 @@ function resolveGoogleGemini3RetryThinkingLevel(modelId: string): GoogleThinking
 function cloneGoogleGenerateContentRequest(
   params: GoogleGenerateContentRequest,
 ): GoogleGenerateContentRequest {
-  return JSON.parse(JSON.stringify(params)) as GoogleGenerateContentRequest;
+  // perf: avoid JSON serialization cost — structuredClone is faster built-in
+  return structuredClone(params) as GoogleGenerateContentRequest;
 }
 
 export function buildGoogleGemini3FirstResponseRetryParams(params: {
