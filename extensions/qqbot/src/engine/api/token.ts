@@ -6,6 +6,7 @@
  * globals, fully supporting multi-account concurrent operation.
  */
 
+import crypto from "node:crypto";
 import type { EngineLogger } from "../types.js";
 import { formatErrorMessage } from "../utils/format.js";
 
@@ -144,7 +145,7 @@ export class TokenManager {
 
           if (cached) {
             const expiresIn = cached.expiresAt - Date.now();
-            const randomOffset = Math.random() * randomOffsetMs;
+            const randomOffset = crypto.randomInt(0, Math.max(1, Math.floor(randomOffsetMs))); // SECURITY: CWE-338 — Use strong PRNG for timing jitter
             const refreshIn = Math.max(
               expiresIn - refreshAheadMs - randomOffset,
               minRefreshIntervalMs,

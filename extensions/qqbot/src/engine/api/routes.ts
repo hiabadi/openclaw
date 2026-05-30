@@ -5,6 +5,7 @@
  * Inspired by `bot-node-sdk/src/openapi/v1/resource.ts`.
  */
 
+import crypto from "node:crypto";
 import type { ChatScope } from "../types.js";
 
 /**
@@ -90,6 +91,6 @@ export function interactionPath(interactionId: string): string {
  */
 export function getNextMsgSeq(_msgId: string): number {
   const timePart = Date.now() % 100_000_000;
-  const random = Math.floor(Math.random() * 65536);
+  const random = crypto.randomBytes(2).readUInt16LE(0); // SECURITY: CWE-338 — Use strong PRNG for message sequences
   return (timePart ^ random) % 65536;
 }
