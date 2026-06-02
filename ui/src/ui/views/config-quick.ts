@@ -416,6 +416,7 @@ function renderModelCard(props: QuickSettingsProps) {
                   class="qs-segmented__btn ${level === props.thinkingLevel
                     ? "qs-segmented__btn--active"
                     : ""}"
+                  aria-pressed=${level === props.thinkingLevel}
                   @click=${() => props.onThinkingChange?.(level)}
                 >
                   ${level.charAt(0).toUpperCase() + level.slice(1)}
@@ -557,6 +558,7 @@ function renderSecurityCard(props: QuickSettingsProps) {
                   normalizedToolProfile
                     ? "qs-segmented__btn--active"
                     : ""}"
+                  aria-pressed=${profile === normalizedToolProfile}
                   @click=${() => props.onToolProfileChange?.(profile)}
                 >
                   ${profile}
@@ -599,6 +601,7 @@ function renderAppearanceCard(props: QuickSettingsProps) {
                   class="qs-segmented__btn ${opt.id === props.theme
                     ? "qs-segmented__btn--active"
                     : ""}"
+                  aria-pressed=${opt.id === props.theme}
                   @click=${(e: Event) => {
                     if (opt.id === "custom" && !props.hasCustomTheme) {
                       props.onOpenCustomThemeImport?.();
@@ -626,6 +629,7 @@ function renderAppearanceCard(props: QuickSettingsProps) {
                   class="qs-segmented__btn ${mode === props.themeMode
                     ? "qs-segmented__btn--active"
                     : ""}"
+                  aria-pressed=${mode === props.themeMode}
                   @click=${(e: Event) => {
                     if (mode !== props.themeMode) {
                       props.setThemeMode(mode, {
@@ -650,6 +654,7 @@ function renderAppearanceCard(props: QuickSettingsProps) {
                   props.borderRadius
                     ? "qs-segmented__btn--active"
                     : ""}"
+                  aria-pressed=${stop.value === props.borderRadius}
                   @click=${() => props.setBorderRadius(stop.value)}
                 >
                   ${stop.label}

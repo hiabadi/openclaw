@@ -1650,6 +1650,7 @@ export function renderApp(state: AppViewState) {
                             ? "dreams__phase-toggle--on"
                             : ""}"
                           ?disabled=${dreamingLoading}
+                          aria-pressed=${dreamingOn}
                           @click=${() => applyDreamingEnabled(!dreamingOn)}
                         >
                           <span class="dreams__phase-toggle-dot"></span>
