@@ -64,6 +64,17 @@ export function stringifyRouteThreadId(value: unknown): string | undefined {
   return normalized == null ? undefined : String(normalized);
 }
 
+/**
+ * Normalize an input route into a standard channel route reference.
+ *
+ * @example
+ * const ref = normalizeChannelRouteRef({
+ *   channel: "Slack ",
+ *   to: " U123 ",
+ *   threadId: 456
+ * });
+ * // ref === { channel: "slack", target: { to: "U123" }, thread: { id: 456 } }
+ */
 export function normalizeChannelRouteRef(
   input?: ChannelRouteRefInput,
 ): ChannelRouteRef | undefined {
