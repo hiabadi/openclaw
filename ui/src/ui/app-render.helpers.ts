@@ -474,6 +474,8 @@ export function renderChatMobileToggle(state: AppViewState) {
     <div class="chat-mobile-controls-wrapper">
       <button
         class="btn btn--sm btn--icon chat-controls-mobile-toggle"
+        aria-label="Toggle mobile controls"
+        title="Toggle mobile controls"
         @click=${(e: Event) => {
           e.stopPropagation();
           state.setChatMobileControlsOpen(!mobileControlsOpen, {
