@@ -65,7 +65,8 @@ function cloneRestartSentinelPayload(
   if (!payload) {
     return null;
   }
-  return JSON.parse(JSON.stringify(payload)) as RestartSentinelPayload;
+  // perf: avoid O(n²) — structuredClone handles deep copying faster than JSON parse/stringify
+  return structuredClone(payload) as RestartSentinelPayload;
 }
 
 function hasRoutableDeliveryContext(context?: {
