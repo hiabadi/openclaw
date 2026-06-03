@@ -2,7 +2,7 @@ import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { readMemoryFile } from "./read-file.js";
+import { readAgentMemoryFile, readMemoryFile } from "./read-file.js";
 
 async function createDirectorySymlink(target: string, linkPath: string): Promise<boolean> {
   try {
@@ -105,6 +105,54 @@ describe("readMemoryFile", () => {
           relPath: path.join(outsideLinkPath, "missing.md"),
         }),
       ).rejects.toThrow("path required");
+    } finally {
+      await fs.rm(tmpRoot, { recursive: true, force: true });
+    }
+  });
+});
+
+describe("readAgentMemoryFile", () => {
+  it("throws when memory search is disabled", async () => {
+    await expect(
+      readAgentMemoryFile({
+        cfg: {
+          agents: {
+            defaults: {
+              memorySearch: { enabled: false },
+            },
+          },
+        },
+        agentId: "main",
+        relPath: "MEMORY.md",
+      }),
+    ).rejects.toThrow("memory search disabled");
+  });
+
+  it("calls readMemoryFile with resolved settings", async () => {
+    const tmpRoot = await fs.mkdtemp(path.join(os.tmpdir(), "agent-memory-read-"));
+    try {
+      const workspaceDir = path.join(tmpRoot, "workspace");
+      await fs.mkdir(workspaceDir, { recursive: true });
+      await fs.writeFile(path.join(workspaceDir, "MEMORY.md"), "hello world", "utf-8");
+
+      const result = await readAgentMemoryFile({
+        cfg: {
+          agents: {
+            list: [
+              {
+                id: "main",
+                workspace: workspaceDir,
+                memorySearch: { enabled: true },
+              },
+            ],
+          },
+        },
+        agentId: "main",
+        relPath: "MEMORY.md",
+      });
+
+      expect(result.text).toBe("hello world");
+      expect(result.path).toBe("MEMORY.md");
     } finally {
       await fs.rm(tmpRoot, { recursive: true, force: true });
     }
