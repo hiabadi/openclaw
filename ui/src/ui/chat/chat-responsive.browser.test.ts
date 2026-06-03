@@ -72,7 +72,7 @@ function chatControlsHtml(opts: { agent?: boolean } = {}) {
   const showAgent = opts.agent !== false;
   return `
     <div class="chat-mobile-controls-wrapper">
-      <button class="btn btn--sm btn--icon chat-controls-mobile-toggle" aria-expanded="true" aria-controls="chat-mobile-controls-dropdown">${iconSvg()}</button>
+      <button class="btn btn--sm btn--icon chat-controls-mobile-toggle" aria-label="Toggle mobile controls" title="Toggle mobile controls" aria-expanded="true" aria-controls="chat-mobile-controls-dropdown">${iconSvg()}</button>
       <div id="chat-mobile-controls-dropdown" class="chat-controls-dropdown open">
         <div class="chat-controls">
           <div class="chat-controls__session-row${showAgent ? "" : " chat-controls__session-row--single-agent"}">
