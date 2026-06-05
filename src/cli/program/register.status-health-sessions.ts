@@ -287,7 +287,7 @@ export function registerStatusHealthSessionsCommands(program: Command) {
           ["openclaw commitments --all", "List all inferred follow-ups."],
           ["openclaw commitments --agent work", "List one agent's inferred follow-ups."],
           ["openclaw commitments dismiss cm_abc123", "Dismiss a follow-up."],
-        ])}`,
+        ])}\n\n${theme.muted("Docs:")} ${formatDocsLink("/cli/commitments", "docs.openclaw.ai/cli/commitments")}\n`,
     )
     .action(async (opts) => {
       await runCommandWithRuntime(defaultRuntime, async () => {
@@ -353,6 +353,11 @@ export function registerStatusHealthSessionsCommands(program: Command) {
     .option(
       "--status <name>",
       "Filter by status (queued, running, succeeded, failed, timed_out, cancelled, lost)",
+    )
+    .addHelpText(
+      "after",
+      () =>
+        `\n${theme.muted("Docs:")} ${formatDocsLink("/cli/tasks", "docs.openclaw.ai/cli/tasks")}\n`,
     )
     .action(async (opts) => {
       await runCommandWithRuntime(defaultRuntime, async () => {
