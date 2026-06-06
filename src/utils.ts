@@ -14,16 +14,16 @@ export async function ensureDir(dir: string) {
   await fs.promises.mkdir(dir, { recursive: true });
 }
 
-export function clampNumber(value: number, min: number, max: number): number {
+export function clamp(value: number, min: number, max: number): number {
   return Math.max(min, Math.min(max, value));
 }
 
 export function clampInt(value: number, min: number, max: number): number {
-  return clampNumber(Math.floor(value), min, max);
+  return clamp(Math.floor(value), min, max);
 }
 
-/** Alias for clampNumber (shorter, more common name) */
-export const clamp = clampNumber;
+/** @deprecated Alias for clamp. Use clamp directly. */
+export const clampNumber = clamp;
 
 /**
  * Safely parse JSON, returning null on error instead of throwing.
