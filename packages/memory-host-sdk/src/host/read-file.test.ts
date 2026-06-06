@@ -1,8 +1,20 @@
 import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
-import { describe, expect, it } from "vitest";
-import { readMemoryFile } from "./read-file.js";
+import { describe, expect, it, vi } from "vitest";
+import type { OpenClawConfig } from "./config-utils.js";
+import * as configUtils from "./config-utils.js";
+import { readAgentMemoryFile, readMemoryFile } from "./read-file.js";
+
+vi.mock("./config-utils.js", async (importOriginal) => {
+  const mod = await importOriginal<typeof import("./config-utils.js")>();
+  return {
+    ...mod,
+    resolveMemorySearchConfig: vi.fn(),
+    resolveAgentContextLimits: vi.fn(),
+    resolveAgentWorkspaceDir: vi.fn(),
+  };
+});
 
 async function createDirectorySymlink(target: string, linkPath: string): Promise<boolean> {
   try {
@@ -105,6 +117,93 @@ describe("readMemoryFile", () => {
           relPath: path.join(outsideLinkPath, "missing.md"),
         }),
       ).rejects.toThrow("path required");
+    } finally {
+      await fs.rm(tmpRoot, { recursive: true, force: true });
+    }
+  });
+
+  it("reads memory file within workspace directory", async () => {
+    const tmpRoot = await fs.mkdtemp(path.join(os.tmpdir(), "memory-read-file-"));
+    try {
+      const workspaceDir = path.join(tmpRoot, "workspace");
+      const memoryDir = path.join(workspaceDir, "memory");
+      await fs.mkdir(memoryDir, { recursive: true });
+      await fs.writeFile(path.join(memoryDir, "notes.md"), "notes content", "utf-8");
+
+      const result = await readMemoryFile({
+        workspaceDir,
+        relPath: "memory/notes.md",
+      });
+
+      expect(result).toEqual(
+        expect.objectContaining({
+          text: "notes content",
+          path: "memory/notes.md",
+        }),
+      );
+    } finally {
+      await fs.rm(tmpRoot, { recursive: true, force: true });
+    }
+  });
+
+  it("rejects path without .md extension", async () => {
+    await expect(
+      readMemoryFile({
+        workspaceDir: "/tmp/workspace",
+        relPath: "memory/notes.txt",
+      }),
+    ).rejects.toThrow("path required");
+  });
+});
+
+describe("readAgentMemoryFile", () => {
+  it("throws if memory search is disabled", async () => {
+    vi.mocked(configUtils.resolveMemorySearchConfig).mockReturnValueOnce(undefined);
+
+    await expect(
+      readAgentMemoryFile({
+        cfg: {} as OpenClawConfig,
+        agentId: "agent-1",
+        relPath: "memory/notes.md",
+      }),
+    ).rejects.toThrow("memory search disabled");
+  });
+
+  it("delegates to readMemoryFile with correct resolved config", async () => {
+    const tmpRoot = await fs.mkdtemp(path.join(os.tmpdir(), "memory-read-agent-file-"));
+    try {
+      const workspaceDir = path.join(tmpRoot, "workspace");
+      const memoryDir = path.join(workspaceDir, "memory");
+      await fs.mkdir(memoryDir, { recursive: true });
+      await fs.writeFile(path.join(memoryDir, "notes.md"), "test memory", "utf-8");
+
+      vi.mocked(configUtils.resolveMemorySearchConfig).mockReturnValueOnce({
+        enabled: true,
+        extraPaths: [],
+      });
+      vi.mocked(configUtils.resolveAgentWorkspaceDir).mockReturnValueOnce(workspaceDir);
+      vi.mocked(configUtils.resolveAgentContextLimits).mockReturnValueOnce({
+        memoryGetDefaultLines: 50,
+        memoryGetMaxChars: 500,
+      });
+
+      const result = await readAgentMemoryFile({
+        cfg: {} as OpenClawConfig,
+        agentId: "agent-1",
+        relPath: "memory/notes.md",
+      });
+
+      expect(result).toEqual(
+        expect.objectContaining({
+          text: "test memory",
+          path: "memory/notes.md",
+          lines: 1,
+        }),
+      );
+
+      expect(configUtils.resolveMemorySearchConfig).toHaveBeenCalled();
+      expect(configUtils.resolveAgentWorkspaceDir).toHaveBeenCalled();
+      expect(configUtils.resolveAgentContextLimits).toHaveBeenCalled();
     } finally {
       await fs.rm(tmpRoot, { recursive: true, force: true });
     }
