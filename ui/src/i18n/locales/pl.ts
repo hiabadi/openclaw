@@ -21,6 +21,7 @@ export const pl: TranslationMap = {
     call: "Połączenie",
     confirm: "Potwierdź",
     cancel: "Anuluj",
+    close: "Close",
     next: "Następne",
     back: "Wstecz",
     create: "Utwórz",

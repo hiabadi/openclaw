@@ -21,6 +21,7 @@ export const nl: TranslationMap = {
     call: "Aanroepen",
     confirm: "Bevestigen",
     cancel: "Annuleren",
+    close: "Close",
     next: "Volgende",
     back: "Terug",
     create: "Maken",

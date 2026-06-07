@@ -21,6 +21,7 @@ export const zh_TW: TranslationMap = {
     call: "呼叫",
     confirm: "確認",
     cancel: "取消",
+    close: "Close",
     next: "下一次",
     back: "返回",
     create: "建立",

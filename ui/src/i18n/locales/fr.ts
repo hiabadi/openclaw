@@ -21,6 +21,7 @@ export const fr: TranslationMap = {
     call: "Appeler",
     confirm: "Confirmer",
     cancel: "Annuler",
+    close: "Close",
     next: "Prochaine",
     back: "Retour",
     create: "Créer",

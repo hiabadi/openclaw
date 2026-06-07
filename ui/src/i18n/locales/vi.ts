@@ -21,6 +21,7 @@ export const vi: TranslationMap = {
     call: "Gọi",
     confirm: "Xác nhận",
     cancel: "Hủy",
+    close: "Close",
     next: "Tiếp theo",
     back: "Quay lại",
     create: "Tạo",

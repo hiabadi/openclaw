@@ -21,6 +21,7 @@ export const id: TranslationMap = {
     call: "Panggil",
     confirm: "Konfirmasi",
     cancel: "Batal",
+    close: "Close",
     next: "Berikutnya",
     back: "Kembali",
     create: "Buat",
