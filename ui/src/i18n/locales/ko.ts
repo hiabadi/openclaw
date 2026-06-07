@@ -21,6 +21,7 @@ export const ko: TranslationMap = {
     call: "호출",
     confirm: "확인",
     cancel: "취소",
+    close: "Close",
     next: "다음",
     back: "뒤로",
     create: "만들기",

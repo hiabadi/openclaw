@@ -348,7 +348,7 @@ export function renderCronQuickCreate(props: CronQuickCreateProps) {
     <div class="cqc-container">
       <div class="cqc-header">
         <h2 class="cqc-header__title">${icons.zap} ${t("cron.quickCreate.title")}</h2>
-        <button class="cqc-header__close" @click=${props.onCancel}>${icons.x}</button>
+        <button class="cqc-header__close" aria-label=${t("common.close")} @click=${props.onCancel}>${icons.x}</button>
       </div>
 
       ${renderStepIndicator(props.step)}

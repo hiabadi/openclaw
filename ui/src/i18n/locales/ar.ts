@@ -21,6 +21,7 @@ export const ar: TranslationMap = {
     call: "اتصال",
     confirm: "تأكيد",
     cancel: "إلغاء",
+    close: "Close",
     next: "التالي",
     back: "رجوع",
     create: "إنشاء",

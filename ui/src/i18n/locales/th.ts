@@ -21,6 +21,7 @@ export const th: TranslationMap = {
     call: "โทร",
     confirm: "ยืนยัน",
     cancel: "ยกเลิก",
+    close: "Close",
     next: "ถัดไป",
     back: "ย้อนกลับ",
     create: "สร้าง",

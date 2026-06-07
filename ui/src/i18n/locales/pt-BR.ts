@@ -21,6 +21,7 @@ export const pt_BR: TranslationMap = {
     call: "Ligar",
     confirm: "Confirmar",
     cancel: "Cancelar",
+    close: "Close",
     next: "Próxima",
     back: "Voltar",
     create: "Criar",

@@ -20,6 +20,7 @@ export const en: TranslationMap = {
     call: "Call",
     confirm: "Confirm",
     cancel: "Cancel",
+    close: "Close",
     next: "Next",
     back: "Back",
     create: "Create",

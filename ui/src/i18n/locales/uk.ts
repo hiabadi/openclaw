@@ -21,6 +21,7 @@ export const uk: TranslationMap = {
     call: "Виклик",
     confirm: "Підтвердити",
     cancel: "Скасувати",
+    close: "Close",
     next: "Наступний",
     back: "Назад",
     create: "Створити",

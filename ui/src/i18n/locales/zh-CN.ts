@@ -21,6 +21,7 @@ export const zh_CN: TranslationMap = {
     call: "调用",
     confirm: "确认",
     cancel: "取消",
+    close: "Close",
     next: "下一步",
     back: "返回",
     create: "创建",

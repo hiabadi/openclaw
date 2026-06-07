@@ -21,6 +21,7 @@ export const ja_JP: TranslationMap = {
     call: "通話",
     confirm: "確認",
     cancel: "キャンセル",
+    close: "Close",
     next: "次回",
     back: "戻る",
     create: "作成",

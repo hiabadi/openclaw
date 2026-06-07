@@ -21,6 +21,7 @@ export const tr: TranslationMap = {
     call: "Ara",
     confirm: "Onayla",
     cancel: "İptal",
+    close: "Close",
     next: "Sonraki",
     back: "Geri",
     create: "Oluştur",

@@ -21,6 +21,7 @@ export const fa: TranslationMap = {
     call: "فراخوانی",
     confirm: "تأیید",
     cancel: "لغو",
+    close: "Close",
     next: "بعدی",
     back: "بازگشت",
     create: "ایجاد",
