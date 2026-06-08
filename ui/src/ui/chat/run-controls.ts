@@ -23,6 +23,7 @@ export function renderChatRunControls(props: ChatRunControlsProps) {
         ? nothing
         : html`
             <button
+              type="button"
               class="btn btn--ghost"
               @click=${props.onNewSession}
               title=${t("chat.runControls.newSession")}
@@ -32,6 +33,7 @@ export function renderChatRunControls(props: ChatRunControlsProps) {
             </button>
           `}
       <button
+        type="button"
         class="btn btn--ghost"
         @click=${props.onExport}
         title=${t("chat.runControls.export")}
@@ -44,6 +46,7 @@ export function renderChatRunControls(props: ChatRunControlsProps) {
       ${props.canAbort
         ? html`
             <button
+              type="button"
               class="chat-send-btn"
               @click=${() => {
                 if (props.draft.trim()) {
@@ -58,6 +61,7 @@ export function renderChatRunControls(props: ChatRunControlsProps) {
               ${icons.send}
             </button>
             <button
+              type="button"
               class="chat-send-btn chat-send-btn--stop"
               @click=${props.onAbort}
               title=${t("chat.runControls.stop")}
@@ -68,6 +72,7 @@ export function renderChatRunControls(props: ChatRunControlsProps) {
           `
         : html`
             <button
+              type="button"
               class="chat-send-btn"
               @click=${() => {
                 if (props.draft.trim()) {
