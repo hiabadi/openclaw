@@ -520,6 +520,45 @@ describe("openclaw channel mcp server", () => {
       ).resolves.toBeUndefined();
     });
 
+    test("polls queued events through the MCP tool", async () => {
+      const mcp = await connectMcpWithoutGateway({ claudeChannelMode: "off" });
+      try {
+        await (
+          mcp.bridge as unknown as {
+            handleSessionMessageEvent: (payload: Record<string, unknown>) => Promise<void>;
+          }
+        ).handleSessionMessageEvent({
+          sessionKey: "agent:main:main",
+          lastChannel: "telegram",
+          lastTo: "-100123",
+          lastAccountId: "acct-1",
+          lastThreadId: 42,
+          messageId: "msg-poll-1",
+          messageSeq: 1,
+          message: {
+            role: "user",
+            content: [{ type: "text", text: "poll test message" }],
+          },
+        });
+
+        const polled = (await mcp.client.callTool({
+          name: "events_poll",
+          arguments: { session_key: "agent:main:main", after_cursor: 0 },
+        })) as {
+          structuredContent?: { events?: Array<Record<string, unknown>>; next_cursor?: number };
+        };
+        const events = polled.structuredContent?.events ?? [];
+        expect(events).toHaveLength(1);
+        expect(events[0]?.type).toBe("message");
+        expect(events[0]?.sessionKey).toBe("agent:main:main");
+        expect(events[0]?.messageId).toBe("msg-poll-1");
+        expect(events[0]?.text).toBe("poll test message");
+        expect(polled.structuredContent?.next_cursor).toBeGreaterThan(0);
+      } finally {
+        await mcp.close();
+      }
+    });
+
     test("waits for queued events through the MCP tool", async () => {
       const mcp = await connectMcpWithoutGateway({ claudeChannelMode: "off" });
       try {
