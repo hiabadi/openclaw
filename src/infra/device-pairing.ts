@@ -443,9 +443,11 @@ function resolveApprovedTokenScopes(params: {
       params.role,
       params.existing?.approvedScopes ?? params.existing?.scopes,
     );
+    // perf: avoid O(n²) — Set lookup is O(1) (was Array.includes)
+    const approvedBaselineSet = new Set(approvedBaseline);
     const requestedScopeDelta =
       params.existingToken && approvedBaseline.length > 0
-        ? pendingScopes.filter((scope) => !approvedBaseline.includes(scope))
+        ? pendingScopes.filter((scope) => !approvedBaselineSet.has(scope))
         : pendingScopes;
     if (requestedScopeDelta.length === 0 && params.existingToken) {
       return resolveRoleScopedDeviceTokenScopes(params.role, params.existingToken.scopes);
