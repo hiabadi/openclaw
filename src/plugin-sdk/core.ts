@@ -776,8 +776,10 @@ function resolveChatChannelOutbound(
   };
 }
 
-// Shared higher-level builder for chat-style channels that mostly compose
-// scoped DM security, text pairing, reply threading, and attached send results.
+/**
+ * Shared higher-level builder for chat-style channels that mostly compose
+ * scoped DM security, text pairing, reply threading, and attached send results.
+ */
 export function createChatChannelPlugin<
   TResolvedAccount extends { accountId?: string | null },
   Probe = unknown,
@@ -804,7 +806,9 @@ export function createChatChannelPlugin<
   } as ChannelPlugin<TResolvedAccount, Probe, Audit>;
 }
 
-// Shared base object for channel plugins that only need to override a few optional surfaces.
+/**
+ * Shared base object for channel plugins that only need to override a few optional surfaces.
+ */
 export function createChannelPluginBase<TResolvedAccount>(
   params: CreateChannelPluginBaseOptions<TResolvedAccount>,
 ): CreatedChannelPluginBase<TResolvedAccount> {
