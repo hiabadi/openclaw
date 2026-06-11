@@ -113,6 +113,8 @@ Runtime: **Node 24 (recommended) or Node 22.16+**.
 
 Full beginner guide (auth, pairing, channels): [Getting started](https://docs.openclaw.ai/start/getting-started)
 
+Copy `.env.example` to `.env` to configure your environment variables.
+
 ```bash
 openclaw onboard --install-daemon
 
