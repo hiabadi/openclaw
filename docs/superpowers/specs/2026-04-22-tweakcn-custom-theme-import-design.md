@@ -1,3 +1,12 @@
+---
+summary: "Architecture and design spec for importing a custom theme from tweakcn"
+title: "Tweakcn Custom Theme Import Design"
+read_when:
+  - You are implementing or modifying custom UI themes
+  - You are working on the tweakcn integration
+  - You need to understand how the browser-local custom theme is persisted and applied
+---
+
 # Tweakcn Custom Theme Import Design
 
 Status: approved in terminal on 2026-04-22
