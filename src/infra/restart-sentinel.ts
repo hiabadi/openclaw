@@ -93,7 +93,8 @@ function isPlainRecord(value: unknown): value is Record<string, unknown> {
 }
 
 function cloneRestartSentinelPayload(payload: RestartSentinelPayload): RestartSentinelPayload {
-  return JSON.parse(JSON.stringify(payload)) as RestartSentinelPayload;
+  // perf: structuredClone is native and faster than JSON.parse(JSON.stringify())
+  return structuredClone(payload);
 }
 
 async function rewriteRestartSentinel(
