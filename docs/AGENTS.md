@@ -1,3 +1,12 @@
+---
+summary: "Docs authoring guidelines, Mintlify link rules, and docs i18n policy"
+title: "Docs Guide"
+read_when:
+  - You are writing or editing documentation
+  - You are adding a new Markdown file to the docs folder
+  - You are updating English docs that might require i18n changes
+---
+
 # Docs Guide
 
 This directory owns docs authoring, Mintlify link rules, and docs i18n policy.
