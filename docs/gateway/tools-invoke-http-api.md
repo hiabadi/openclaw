@@ -70,6 +70,8 @@ Auth matrix:
   "action": "json",
   "args": {},
   "sessionKey": "main",
+  "agentId": "agent-1",
+  "idempotencyKey": "req-123",
   "dryRun": false
 }
 ```
@@ -77,9 +79,12 @@ Auth matrix:
 Fields:
 
 - `tool` (string, required): tool name to invoke.
+- `name` (string, optional): alias for `tool`.
 - `action` (string, optional): mapped into args if the tool schema supports `action` and the args payload omitted it.
 - `args` (object, optional): tool-specific arguments.
 - `sessionKey` (string, optional): target session key. If omitted or `"main"`, the Gateway uses the configured main session key (honors `session.mainKey` and default agent, or `global` in global scope).
+- `agentId` (string, optional): target agent ID to ensure the resolved session agent matches.
+- `idempotencyKey` (string, optional): used to generate a unique tool call ID and prevent duplicate invocations.
 - `dryRun` (boolean, optional): reserved for future use; currently ignored.
 
 ## Policy + routing behavior
