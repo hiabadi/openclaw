@@ -1,3 +1,8 @@
+---
+summary: "Docs authoring, Mintlify link rules, and docs i18n policy"
+read_when:
+  - Changing docs structure or Mintlify config; Modifying i18n docs handling; Adding new docs categories
+---
 # Docs Guide
 
 This directory owns docs authoring, Mintlify link rules, and docs i18n policy.
