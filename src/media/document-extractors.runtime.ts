@@ -32,8 +32,9 @@ export async function extractDocumentContent(
   const errors: unknown[] = [];
 
   for (const extractor of extractors) {
+    // perf: avoid array allocation and O(N) lookup — Array.some is fast and short-circuits
     if (
-      !extractor.mimeTypes.map((entry) => normalizeLowercaseStringOrEmpty(entry)).includes(mimeType)
+      !extractor.mimeTypes.some((entry) => normalizeLowercaseStringOrEmpty(entry) === mimeType)
     ) {
       continue;
     }
