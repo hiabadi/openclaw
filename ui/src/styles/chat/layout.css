@@ -366,6 +366,11 @@
   transform: scale(1.02);
 }
 
+.chat-message-image:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
 /* User message images align right */
 .chat-group.user .chat-message-images {
   justify-content: flex-end;
