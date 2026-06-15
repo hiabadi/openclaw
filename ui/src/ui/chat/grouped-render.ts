@@ -762,7 +762,15 @@ function renderMessageImages(images: RenderableImageBlock[], opts?: ImageRenderO
       class="chat-message-image"
       width=${img.width ?? nothing}
       height=${img.height ?? nothing}
+      role="button"
+      tabindex="0"
       @click=${() => openImage(previewUrl)}
+      @keydown=${(e: KeyboardEvent) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openImage(previewUrl);
+        }
+      }}
     />
   `;
 
@@ -1199,12 +1207,21 @@ function renderAssistantAttachments(
               reason: availability.status === "unavailable" ? availability.reason : undefined,
             });
           }
+          const openAttachment = () => openExternalUrlSafe(attachmentUrl, { allowDataImage: true });
           return html`
             <img
               src=${attachmentUrl}
               alt=${attachment.label}
               class="chat-message-image"
-              @click=${() => openExternalUrlSafe(attachmentUrl, { allowDataImage: true })}
+              role="button"
+              tabindex="0"
+              @click=${openAttachment}
+              @keydown=${(e: KeyboardEvent) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  openAttachment();
+                }
+              }}
             />
           `;
         }
