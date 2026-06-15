@@ -1,3 +1,12 @@
+---
+summary: "Guide to authoring documentation, Mintlify rules, and internationalization policy"
+title: "Docs Guide"
+read_when:
+  - You are authoring or updating documentation in the repository
+  - You need to understand Mintlify linking and formatting rules
+  - You are managing English documentation that will be localized
+---
+
 # Docs Guide
 
 This directory owns docs authoring, Mintlify link rules, and docs i18n policy.

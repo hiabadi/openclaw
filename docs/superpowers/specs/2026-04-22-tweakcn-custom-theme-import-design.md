@@ -1,3 +1,12 @@
+---
+summary: "Design specification for importing browser-local custom themes from tweakcn"
+title: "Tweakcn Custom Theme Import Design"
+read_when:
+  - You are working on Control UI custom theme import features
+  - You need to understand the architecture for tweakcn theme payloads
+  - You are testing UI appearance and CSS token mappings
+---
+
 # Tweakcn Custom Theme Import Design
 
 Status: approved in terminal on 2026-04-22
