@@ -311,7 +311,6 @@ export function resetChatViewState() {
   Object.assign(vs, createChatEphemeralState());
 }
 
-export const cleanupChatModuleState = resetChatViewState;
 
 function adjustTextareaHeight(el: HTMLTextAreaElement) {
   el.style.height = "auto";
