@@ -1,3 +1,12 @@
+---
+summary: "Root repository guidelines, architecture rules, and conventions"
+read_when:
+  - You are making codebase changes
+  - You need to understand OpenClaw architecture or routing
+  - You are running tests or managing PRs
+title: "Agent guidelines"
+---
+
 # AGENTS.MD
 
 Telegraph style. Root rules only. Read scoped `AGENTS.md` before subtree work.

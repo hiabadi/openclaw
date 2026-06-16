@@ -1,3 +1,11 @@
+---
+summary: "Design for Tweakcn custom theme import"
+read_when:
+  - You want to understand how Tweakcn theme importing works in the Control UI
+  - You are modifying theme loading behavior
+title: "Tweakcn Custom Theme Import Design"
+---
+
 # Tweakcn Custom Theme Import Design
 
 Status: approved in terminal on 2026-04-22
