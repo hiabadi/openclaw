@@ -1,3 +1,11 @@
+---
+summary: "Docs authoring, Mintlify link rules, and docs i18n policy"
+read_when:
+  - You are authoring or updating docs
+  - You need to add internal links to docs
+title: "Docs Guide"
+---
+
 # Docs Guide
 
 This directory owns docs authoring, Mintlify link rules, and docs i18n policy.
