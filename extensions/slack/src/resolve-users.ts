@@ -183,10 +183,11 @@ export async function resolveSlackUserAllowlist(params: {
       if (parsed.name) {
         const target = normalizeLowercaseStringOrEmpty(parsed.name);
         const matches = lookup.filter((user) => {
-          const candidates = [user.name, user.displayName, user.realName]
-            .map((value) => normalizeLowercaseStringOrEmpty(value))
-            .filter(Boolean);
-          return candidates.includes(target);
+          const candidates = [user.name, user.displayName, user.realName];
+          // perf: avoid O(n) array allocation and allow short-circuiting via .some
+          return candidates.some(
+            (value) => value && normalizeLowercaseStringOrEmpty(value) === target,
+          );
         });
         if (matches.length > 0) {
           return resolveSlackUserFromMatches(input, matches, parsed);
