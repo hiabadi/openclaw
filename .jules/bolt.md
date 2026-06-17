@@ -1,0 +1,6 @@
+## 2025-02-12 - [Array map filter includes bottleneck]
+**Where:** [extensions/slack/src/resolve-users.ts / resolveSlackUserFromMatches]
+**Symptom:** [O(N) intermediate array allocation within an inner loop for Slack user resolution mapping over candidates.]
+**Root cause:** [Using `.map().filter(Boolean).includes(target)` forces the JavaScript engine to allocate two intermediate arrays before determining if the target exists, which prevents short-circuiting.]
+**Resolution:** [fixed — Replaced the pattern with `.some(value => value && normalizeLowercaseStringOrEmpty(value) === target)` which avoids allocations and short circuits immediately on finding the match.]
+**Next time:** [Detect `.map().includes()` arrays chained together without assignment within iterative loops (especially over larger arrays like lists of users).]
