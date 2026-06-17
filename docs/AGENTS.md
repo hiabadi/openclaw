@@ -1,3 +1,10 @@
+---
+title: "Docs Guide"
+summary: "This directory owns docs authoring, Mintlify link rules, and docs i18n policy."
+read_when:
+  - "Writing or editing markdown documentation"
+  - "Configuring Mintlify rules or internal docs"
+---
 # Docs Guide
 
 This directory owns docs authoring, Mintlify link rules, and docs i18n policy.
