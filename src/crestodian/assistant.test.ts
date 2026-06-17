@@ -7,6 +7,7 @@ import {
   buildCrestodianAssistantUserPrompt,
   planCrestodianCommandWithLocalRuntime,
   parseCrestodianAssistantPlanText,
+  planCrestodianCommandWithConfiguredModel,
 } from "./assistant.js";
 import type { CrestodianOverview } from "./overview.js";
 
@@ -55,6 +56,14 @@ function firstMockArg(mock: ReturnType<typeof vi.fn>): Record<string, unknown> {
 }
 
 describe("Crestodian assistant", () => {
+  it("returns null when input is empty string or only whitespace", async () => {
+    const result = await planCrestodianCommandWithConfiguredModel({
+      input: "   ",
+      overview: overview(),
+    });
+    expect(result).toBeNull();
+  });
+
   it("parses the first compact JSON command", () => {
     expect(
       parseCrestodianAssistantPlanText(
