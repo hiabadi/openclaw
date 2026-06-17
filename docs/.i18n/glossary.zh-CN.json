@@ -950,5 +950,13 @@
   {
     "source": "ACP agents setup",
     "target": "ACP Agents 设置"
+  },
+  {
+    "source": "Docs Guide",
+    "target": "Docs Guide"
+  },
+  {
+    "source": "Tweakcn Custom Theme Import Design",
+    "target": "Tweakcn Custom Theme Import Design"
   }
 ]
