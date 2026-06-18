@@ -950,5 +950,13 @@
   {
     "source": "ACP agents setup",
     "target": "ACP Agents 设置"
+  },
+  {
+    "source": "AGENTS",
+    "target": "AGENTS"
+  },
+  {
+    "source": "Custom theme import design",
+    "target": "Custom theme import design"
   }
 ]

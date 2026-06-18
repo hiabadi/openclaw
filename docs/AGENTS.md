@@ -1,3 +1,11 @@
+---
+title: "AGENTS"
+summary: "Documentation conventions and Markdown linting guidelines for Mintlify"
+read_when:
+  - Editing docs
+  - Resolving Mintlify validation errors
+---
+
 # Docs Guide
 
 This directory owns docs authoring, Mintlify link rules, and docs i18n policy.
