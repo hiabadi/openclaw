@@ -1,9 +1,38 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import {
   completionRequiresMessageToolDelivery,
   resolveCompletionChatType,
   shouldRouteCompletionThroughRequesterSession,
 } from "./completion-delivery-policy.js";
+
+vi.mock("../../channels/plugins/bootstrap-registry.js", () => {
+  return {
+    getBootstrapChannelPlugin: (pluginId: string) => {
+      if (pluginId === "discord") {
+        return {
+          messaging: {
+            deriveLegacySessionChatType: (key: string) => {
+              if (key.includes("guild-") && key.includes("channel-")) return "channel";
+              if (key.includes("dm:")) return "direct";
+              return "unknown";
+            },
+          },
+        };
+      }
+      if (pluginId === "whatsapp") {
+        return {
+          messaging: {
+            deriveLegacySessionChatType: (key: string) => {
+              if (key.includes("@g.us")) return "group";
+              return "unknown";
+            },
+          },
+        };
+      }
+      return undefined;
+    },
+  };
+});
 
 describe("completion delivery policy", () => {
   it.each([
