@@ -31,11 +31,12 @@ function mockExistingClaudeKeychainItem() {
 }
 
 function getAddGenericPasswordCall() {
+  // perf: avoid array allocation via .map() - use .some() for short-circuiting
   return execFileSyncMock.mock.calls.find(
     ([binary, args]) =>
       String(binary) === "security" &&
       Array.isArray(args) &&
-      (args as unknown[]).map(String).includes("add-generic-password"),
+      (args as unknown[]).some((arg) => String(arg) === "add-generic-password"),
   );
 }
 
