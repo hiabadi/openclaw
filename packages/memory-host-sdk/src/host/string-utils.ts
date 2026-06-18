@@ -1,13 +1,9 @@
-export function normalizeNullableString(value: unknown): string | null {
+export function normalizeOptionalString(value: unknown): string | undefined {
   if (typeof value !== "string") {
-    return null;
+    return undefined;
   }
   const trimmed = value.trim();
-  return trimmed ? trimmed : null;
-}
-
-export function normalizeOptionalString(value: unknown): string | undefined {
-  return normalizeNullableString(value) ?? undefined;
+  return trimmed ? trimmed : undefined;
 }
 
 export function normalizeOptionalLowercaseString(value: unknown): string | undefined {
