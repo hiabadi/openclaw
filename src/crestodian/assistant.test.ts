@@ -6,6 +6,7 @@ import { selectCrestodianLocalPlannerBackends } from "./assistant-backends.js";
 import {
   buildCrestodianAssistantUserPrompt,
   planCrestodianCommandWithLocalRuntime,
+  planCrestodianCommandWithConfiguredModel,
   parseCrestodianAssistantPlanText,
 } from "./assistant.js";
 import type { CrestodianOverview } from "./overview.js";
@@ -55,6 +56,112 @@ function firstMockArg(mock: ReturnType<typeof vi.fn>): Record<string, unknown> {
 }
 
 describe("Crestodian assistant", () => {
+  describe("planCrestodianCommandWithConfiguredModel", () => {
+    it("returns a plan successfully using a configured model", async () => {
+      const readConfigFileSnapshot = vi.fn().mockResolvedValue({
+        exists: true,
+        valid: true,
+        config: {
+          agents: {
+            defaults: {
+              model: { primary: "openai/gpt-4o" },
+            },
+          },
+        },
+      });
+
+      const prepareSimpleCompletionModelForAgent = vi.fn().mockResolvedValue({
+        model: {},
+        auth: {},
+        selection: { provider: "openai", modelId: "gpt-4o" },
+      });
+
+      const completeWithPreparedSimpleCompletionModel = vi.fn().mockResolvedValue({
+        content: '{"reply": "Got it.", "command": "restart"}',
+        role: "assistant",
+      });
+
+      const result = await planCrestodianCommandWithConfiguredModel({
+        input: "restart the server",
+        overview: overview(),
+        deps: {
+          readConfigFileSnapshot,
+          prepareSimpleCompletionModelForAgent,
+          completeWithPreparedSimpleCompletionModel,
+        },
+      });
+
+      expect(result).toEqual({
+        reply: "Got it.",
+        command: "restart",
+        modelLabel: "openai/gpt-4o",
+      });
+
+      expect(readConfigFileSnapshot).toHaveBeenCalledTimes(1);
+      expect(prepareSimpleCompletionModelForAgent).toHaveBeenCalledTimes(1);
+      expect(completeWithPreparedSimpleCompletionModel).toHaveBeenCalledTimes(1);
+    });
+
+    it("returns null if config snapshot is invalid", async () => {
+      const result = await planCrestodianCommandWithConfiguredModel({
+        input: "restart",
+        overview: overview(),
+        deps: {
+          readConfigFileSnapshot: vi.fn().mockResolvedValue({ valid: false, exists: true }),
+        },
+      });
+      expect(result).toBeNull();
+    });
+
+    it("returns null if config snapshot does not exist", async () => {
+      const result = await planCrestodianCommandWithConfiguredModel({
+        input: "restart",
+        overview: overview(),
+        deps: {
+          readConfigFileSnapshot: vi.fn().mockResolvedValue({ valid: true, exists: false }),
+        },
+      });
+      expect(result).toBeNull();
+    });
+
+    it("returns null if preparing model returns an error", async () => {
+      const result = await planCrestodianCommandWithConfiguredModel({
+        input: "restart",
+        overview: overview(),
+        deps: {
+          readConfigFileSnapshot: vi.fn().mockResolvedValue({
+            valid: true,
+            exists: true,
+            config: {},
+          }),
+          prepareSimpleCompletionModelForAgent: vi.fn().mockResolvedValue({ error: "missing model" }),
+        },
+      });
+      expect(result).toBeNull();
+    });
+
+    it("returns null if completion throws an error", async () => {
+      const result = await planCrestodianCommandWithConfiguredModel({
+        input: "restart",
+        overview: overview(),
+        deps: {
+          readConfigFileSnapshot: vi.fn().mockResolvedValue({
+            valid: true,
+            exists: true,
+            config: {},
+          }),
+          prepareSimpleCompletionModelForAgent: vi.fn().mockResolvedValue({
+            model: {},
+            auth: {},
+            selection: { provider: "openai", modelId: "gpt-4" },
+          }),
+          completeWithPreparedSimpleCompletionModel: vi.fn().mockRejectedValue(new Error("Timeout")),
+        },
+      });
+      expect(result).toBeNull();
+    });
+  });
+
   it("parses the first compact JSON command", () => {
     expect(
       parseCrestodianAssistantPlanText(
