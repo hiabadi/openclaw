@@ -1,3 +1,11 @@
+---
+title: "Docs Guide"
+summary: "Docs authoring, Mintlify link rules, and docs i18n policy"
+read_when:
+  - You are authoring or updating docs
+  - You are dealing with translation glossary validation
+---
+
 # Docs Guide
 
 This directory owns docs authoring, Mintlify link rules, and docs i18n policy.

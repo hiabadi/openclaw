@@ -950,5 +950,9 @@
   {
     "source": "ACP agents setup",
     "target": "ACP Agents 设置"
+  },
+  {
+    "source": "Docs Guide",
+    "target": "文档指南"
   }
 ]
