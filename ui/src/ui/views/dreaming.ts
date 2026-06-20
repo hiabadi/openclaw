@@ -996,10 +996,13 @@ function renderDiaryImportsSection(props: DreamingProps) {
           return html`
             <article
               class="dreams-diary__insight-card dreams-diary__insight-card--clickable"
+              role="button"
+              tabindex="0"
               data-import-page=${item.pagePath}
               @click=${() =>
                 toggleExpandedCard(_expandedInsightCards, item.pagePath, props.onRequestUpdate)}
-            >
+              @keydown=${(e: KeyboardEvent) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggleExpandedCard(_expandedInsightCards, item.pagePath, props.onRequestUpdate); } }} >
+              <!-- a11y: WCAG 2.1.1 Keyboard operable -->
               <div class="dreams-diary__insight-topline">
                 <div class="dreams-diary__insight-title">${item.title}</div>
                 <span
@@ -1179,10 +1182,13 @@ function renderMemoryPalaceSection(props: DreamingProps) {
           return html`
             <article
               class="dreams-diary__insight-card dreams-diary__insight-card--clickable"
+              role="button"
+              tabindex="0"
               data-palace-page=${item.pagePath}
               @click=${() =>
                 toggleExpandedCard(_expandedPalaceCards, item.pagePath, props.onRequestUpdate)}
-            >
+              @keydown=${(e: KeyboardEvent) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggleExpandedCard(_expandedPalaceCards, item.pagePath, props.onRequestUpdate); } }} >
+              <!-- a11y: WCAG 2.1.1 Keyboard operable -->
               <div class="dreams-diary__insight-topline">
                 <div class="dreams-diary__insight-title">${item.title}</div>
                 <span class="dreams-diary__insight-badge dreams-diary__insight-badge--palace">

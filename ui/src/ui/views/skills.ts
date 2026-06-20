@@ -275,8 +275,11 @@ function renderClawHubResults(props: SkillsProps) {
         (r) => html`
           <div
             class="list-item list-item-clickable"
+            role="button"
+            tabindex="0"
             @click=${() => props.onClawHubDetailOpen(r.slug)}
-          >
+            @keydown=${(e: KeyboardEvent) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); props.onClawHubDetailOpen(r.slug); } }} >
+            <!-- a11y: WCAG 2.1.1 Keyboard operable -->
             <div class="list-main">
               <div class="list-title">${r.displayName}</div>
               <div class="list-sub">${r.summary ? clampText(r.summary, 120) : r.slug}</div>
@@ -393,7 +396,7 @@ function renderSkill(skill: SkillStatusEntry, props: SkillsProps) {
   const dotClass = skillStatusClass(skill);
 
   return html`
-    <div class="list-item list-item-clickable" @click=${() => props.onDetailOpen(skill.skillKey)}>
+    <div class="list-item list-item-clickable" role="button" tabindex="0" @click=${() => props.onDetailOpen(skill.skillKey)} @keydown=${(e: KeyboardEvent) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); props.onDetailOpen(skill.skillKey); } }} ><!-- a11y: WCAG 2.1.1 Keyboard operable -->
       <div class="list-main">
         <div class="list-title" style="display: flex; align-items: center; gap: 8px;">
           <span class="statusDot ${dotClass}"></span>
