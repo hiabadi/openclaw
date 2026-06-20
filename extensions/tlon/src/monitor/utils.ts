@@ -180,7 +180,8 @@ export function isGroupInviteAllowed(
     return false;
   }
   const normalizedInviter = normalizeShip(inviterShip);
-  return allowlist.map((ship) => normalizeShip(ship)).some((ship) => ship === normalizedInviter);
+  // perf: avoid array allocation — some allows short-circuiting
+  return allowlist.some((ship) => normalizeShip(ship) === normalizedInviter);
 }
 
 export async function resolveAuthorizedMessageText(params: {
