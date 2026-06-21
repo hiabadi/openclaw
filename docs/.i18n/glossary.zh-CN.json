@@ -1,5 +1,9 @@
 [
   {
+    "source": "Docs Guide",
+    "target": "文档指南"
+  },
+  {
     "source": "OpenClaw",
     "target": "OpenClaw"
   },
