@@ -293,6 +293,7 @@ export function renderLoginGate(state: AppViewState) {
             <span>${t("overview.access.wsUrl")}</span>
             <input
               .value=${state.settings.gatewayUrl}
+              autocomplete="url"
               @input=${(e: Event) => {
                 const v = (e.target as HTMLInputElement).value;
                 state.applySettings({ ...state.settings, gatewayUrl: v });
@@ -338,7 +339,7 @@ export function renderLoginGate(state: AppViewState) {
             <div class="login-gate__secret-row">
               <input
                 type=${state.loginShowGatewayPassword ? "text" : "password"}
-                autocomplete="off"
+                autocomplete="current-password"
                 spellcheck="false"
                 .value=${state.password}
                 @input=${(e: Event) => {

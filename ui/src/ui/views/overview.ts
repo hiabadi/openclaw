@@ -263,6 +263,7 @@ export function renderOverview(props: OverviewProps) {
             <span>${t("overview.access.wsUrl")}</span>
             <input
               .value=${props.settings.gatewayUrl}
+              autocomplete="url"
               @input=${(e: Event) => {
                 const v = (e.target as HTMLInputElement).value;
                 props.onSettingsChange({
@@ -311,7 +312,7 @@ export function renderOverview(props: OverviewProps) {
                   <div style="display: flex; align-items: center; gap: 8px; min-width: 0;">
                     <input
                       type=${props.showGatewayPassword ? "text" : "password"}
-                      autocomplete="off"
+                      autocomplete="current-password"
                       style="flex: 1 1 0%; min-width: 0; width: 100%; box-sizing: border-box;"
                       .value=${props.password}
                       @input=${(e: Event) => {
