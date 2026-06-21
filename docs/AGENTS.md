@@ -1,3 +1,12 @@
+---
+title: "Docs Guide"
+summary: "This directory owns docs authoring, Mintlify link rules, and docs i18n policy."
+read_when:
+  - "You want to write or update documentation for OpenClaw"
+  - "You need to link between documentation pages"
+  - "You want to add new translated glossary terms"
+---
+
 # Docs Guide
 
 This directory owns docs authoring, Mintlify link rules, and docs i18n policy.
