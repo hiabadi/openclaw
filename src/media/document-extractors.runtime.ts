@@ -33,7 +33,8 @@ export async function extractDocumentContent(
 
   for (const extractor of extractors) {
     if (
-      !extractor.mimeTypes.map((entry) => normalizeLowercaseStringOrEmpty(entry)).includes(mimeType)
+      // perf: avoid unnecessary array allocation by using a single some() check instead of map().includes()
+      !extractor.mimeTypes.some((entry) => normalizeLowercaseStringOrEmpty(entry) === mimeType)
     ) {
       continue;
     }
