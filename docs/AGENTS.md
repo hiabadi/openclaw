@@ -1,3 +1,9 @@
+---
+title: Docs Guide
+summary: Rules and conventions for OpenClaw documentation, Mintlify, and i18n
+read_when: Writing or reviewing documentation; Adding a new doc page; Changing docs terminology
+---
+
 # Docs Guide
 
 This directory owns docs authoring, Mintlify link rules, and docs i18n policy.
