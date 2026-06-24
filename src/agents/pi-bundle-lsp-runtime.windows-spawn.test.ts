@@ -91,7 +91,7 @@ describe("spawnLspServerProcess Windows .cmd shim handling", () => {
       | { env?: Record<string, string>; allowShellFallback?: boolean }
       | undefined;
     expect(resolveParams?.env).toBe(sanitizedEnv);
-    expect(resolveParams?.allowShellFallback).toBe(true);
+    expect(resolveParams?.allowShellFallback).toBe(false);
   });
 
   it("passes materialized invocation to spawn with the sanitized env", async () => {
