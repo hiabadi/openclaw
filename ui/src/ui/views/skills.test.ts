@@ -183,13 +183,26 @@ describe("renderSkills", () => {
     expect(text).toContain("v1.2.3");
 
     const resultItem = container.querySelector<HTMLElement>(".list-item");
+
     const installButton = container.querySelector<HTMLButtonElement>(".list-item .btn.btn--sm");
     expect(resultItem).toBeInstanceOf(HTMLElement);
     expect(installButton).toBeInstanceOf(HTMLButtonElement);
-    resultItem!.click();
+
+    // The event is bound directly to `.list-item-clickable`, so we fetch it and trigger click.
+    const clickableDiv = container.querySelector<HTMLDivElement>(".list-item-clickable");
+
+    clickableDiv!.dispatchEvent(new KeyboardEvent("keydown", {
+      key: "Enter",
+      code: "Enter",
+      bubbles: true,
+      cancelable: true
+    }));
+
+    clickableDiv!.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+
     installButton!.dispatchEvent(new MouseEvent("click", { bubbles: true }));
 
-    expect(onClawHubDetailOpen).toHaveBeenCalledTimes(1);
+    expect(onClawHubDetailOpen).toHaveBeenCalledTimes(2);
     expect(onClawHubDetailOpen).toHaveBeenCalledWith("github");
     expect(onClawHubInstall).toHaveBeenCalledTimes(1);
     expect(onClawHubInstall).toHaveBeenCalledWith("github");
