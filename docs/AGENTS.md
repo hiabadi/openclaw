@@ -1,3 +1,9 @@
+---
+title: "Docs Guide"
+summary: "Rules for authoring documentation, Mintlify links, and i18n."
+read_when: "Read when: You are modifying or adding documentation files."
+---
+
 # Docs Guide
 
 This directory owns docs authoring, Mintlify link rules, and docs i18n policy.
