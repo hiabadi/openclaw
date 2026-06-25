@@ -37,7 +37,6 @@ vi.mock("@clack/prompts", () => ({
 }));
 
 vi.mock("./migrate/skill-selection-prompt.js", () => ({
-  promptMigrationSelectionValues: mocks.multiselect,
   promptMigrationSkillSelectionValues: mocks.multiselect,
 }));
 
@@ -52,9 +51,9 @@ vi.mock("./backup.js", () => ({
 }));
 
 const {
-  MIGRATION_SKILL_SELECTION_SKIP,
-  MIGRATION_SKILL_SELECTION_TOGGLE_ALL_OFF,
-  MIGRATION_SKILL_SELECTION_TOGGLE_ALL_ON,
+  MIGRATION_SELECTION_SKIP,
+  MIGRATION_SELECTION_TOGGLE_ALL_OFF,
+  MIGRATION_SELECTION_TOGGLE_ALL_ON,
 } = await import("./migrate/selection.js");
 const { migrateApplyCommand, migrateDefaultCommand } = await import("./migrate.js");
 
@@ -303,9 +302,9 @@ describe("migrateApplyCommand", () => {
     expect(selectionPrompt?.initialValues).toStrictEqual(["skill:alpha", "skill:beta"]);
     expect(selectionPrompt?.required).toBe(false);
     expect(selectionPrompt?.options?.map(({ label, value }) => ({ label, value }))).toStrictEqual([
-      { value: MIGRATION_SKILL_SELECTION_SKIP, label: "Skip for now" },
-      { value: MIGRATION_SKILL_SELECTION_TOGGLE_ALL_ON, label: "Toggle all on" },
-      { value: MIGRATION_SKILL_SELECTION_TOGGLE_ALL_OFF, label: "Toggle all off" },
+      { value: MIGRATION_SELECTION_SKIP, label: "Skip for now" },
+      { value: MIGRATION_SELECTION_TOGGLE_ALL_ON, label: "Toggle all on" },
+      { value: MIGRATION_SELECTION_TOGGLE_ALL_OFF, label: "Toggle all off" },
       { value: "skill:alpha", label: "alpha" },
       { value: "skill:beta", label: "beta" },
     ]);
@@ -372,9 +371,9 @@ describe("migrateApplyCommand", () => {
     expect(pluginPrompt?.initialValues).toStrictEqual(["plugin:google-calendar", "plugin:gmail"]);
     expect(pluginPrompt?.required).toBe(false);
     expect(pluginPrompt?.options?.map(({ label, value }) => ({ label, value }))).toStrictEqual([
-      { value: MIGRATION_SKILL_SELECTION_SKIP, label: "Skip for now" },
-      { value: MIGRATION_SKILL_SELECTION_TOGGLE_ALL_ON, label: "Toggle all on" },
-      { value: MIGRATION_SKILL_SELECTION_TOGGLE_ALL_OFF, label: "Toggle all off" },
+      { value: MIGRATION_SELECTION_SKIP, label: "Skip for now" },
+      { value: MIGRATION_SELECTION_TOGGLE_ALL_ON, label: "Toggle all on" },
+      { value: MIGRATION_SELECTION_TOGGLE_ALL_OFF, label: "Toggle all off" },
       { value: "plugin:google-calendar", label: "google-calendar" },
       { value: "plugin:gmail", label: "gmail" },
     ]);
@@ -426,7 +425,7 @@ describe("migrateApplyCommand", () => {
     });
     mocks.provider.plan.mockResolvedValue(planned);
     mocks.multiselect
-      .mockResolvedValueOnce([MIGRATION_SKILL_SELECTION_TOGGLE_ALL_OFF])
+      .mockResolvedValueOnce([MIGRATION_SELECTION_TOGGLE_ALL_OFF])
       .mockResolvedValueOnce(["plugin:google-calendar", "plugin:gmail"]);
     mocks.promptYesNo.mockResolvedValue(true);
     mocks.provider.apply.mockImplementation(async (_ctx, selectedPlan: MigrationPlan) => ({
@@ -535,7 +534,7 @@ describe("migrateApplyCommand", () => {
     });
     const planned = codexPluginPlan();
     mocks.provider.plan.mockResolvedValue(planned);
-    mocks.multiselect.mockResolvedValue([MIGRATION_SKILL_SELECTION_SKIP]);
+    mocks.multiselect.mockResolvedValue([MIGRATION_SELECTION_SKIP]);
 
     const result = await migrateDefaultCommand(runtime, { provider: "codex" });
 
@@ -567,8 +566,8 @@ describe("migrateApplyCommand", () => {
     });
     mocks.provider.plan.mockResolvedValue(planned);
     mocks.multiselect
-      .mockResolvedValueOnce([MIGRATION_SKILL_SELECTION_SKIP])
-      .mockResolvedValueOnce([MIGRATION_SKILL_SELECTION_SKIP]);
+      .mockResolvedValueOnce([MIGRATION_SELECTION_SKIP])
+      .mockResolvedValueOnce([MIGRATION_SELECTION_SKIP]);
 
     const result = await migrateDefaultCommand(runtime, { provider: "codex" });
 
@@ -588,7 +587,7 @@ describe("migrateApplyCommand", () => {
     });
     const planned = codexPluginPlan();
     mocks.provider.plan.mockResolvedValue(planned);
-    mocks.multiselect.mockResolvedValue([MIGRATION_SKILL_SELECTION_TOGGLE_ALL_OFF]);
+    mocks.multiselect.mockResolvedValue([MIGRATION_SELECTION_TOGGLE_ALL_OFF]);
 
     const result = await migrateDefaultCommand(runtime, { provider: "codex" });
 
@@ -725,7 +724,7 @@ describe("migrateApplyCommand", () => {
     });
     mocks.provider.plan.mockResolvedValue(planned);
     mocks.multiselect
-      .mockResolvedValueOnce([MIGRATION_SKILL_SELECTION_SKIP])
+      .mockResolvedValueOnce([MIGRATION_SELECTION_SKIP])
       .mockResolvedValueOnce(["plugin:gmail"]);
     mocks.promptYesNo.mockResolvedValue(true);
     mocks.provider.apply.mockImplementation(async (_ctx, selectedPlan: MigrationPlan) => ({
@@ -762,7 +761,7 @@ describe("migrateApplyCommand", () => {
     });
     const planned = codexSkillPlan();
     mocks.provider.plan.mockResolvedValue(planned);
-    mocks.multiselect.mockResolvedValue([MIGRATION_SKILL_SELECTION_TOGGLE_ALL_OFF]);
+    mocks.multiselect.mockResolvedValue([MIGRATION_SELECTION_TOGGLE_ALL_OFF]);
 
     const result = await migrateDefaultCommand(runtime, { provider: "codex" });
 
@@ -790,7 +789,7 @@ describe("migrateApplyCommand", () => {
     });
     const planned = codexSkillPlan();
     mocks.provider.plan.mockResolvedValue(planned);
-    mocks.multiselect.mockResolvedValue([MIGRATION_SKILL_SELECTION_TOGGLE_ALL_ON]);
+    mocks.multiselect.mockResolvedValue([MIGRATION_SELECTION_TOGGLE_ALL_ON]);
     mocks.promptYesNo.mockResolvedValue(true);
     mocks.provider.apply.mockImplementation(async (_ctx, selectedPlan: MigrationPlan) => ({
       ...selectedPlan,
@@ -809,8 +808,8 @@ describe("migrateApplyCommand", () => {
 
     mocks.provider.plan.mockResolvedValue(planned);
     mocks.multiselect.mockResolvedValue([
-      MIGRATION_SKILL_SELECTION_TOGGLE_ALL_ON,
-      MIGRATION_SKILL_SELECTION_TOGGLE_ALL_OFF,
+      MIGRATION_SELECTION_TOGGLE_ALL_ON,
+      MIGRATION_SELECTION_TOGGLE_ALL_OFF,
     ]);
     mocks.promptYesNo.mockResolvedValue(true);
     mocks.provider.apply.mockClear();
