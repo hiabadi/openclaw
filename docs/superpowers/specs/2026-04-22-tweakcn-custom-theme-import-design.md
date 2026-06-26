@@ -1,3 +1,11 @@
+---
+title: Tweakcn custom theme import design
+summary: Design spec for importing custom themes via Tweakcn in Control UI
+read_when:
+  - Working on the Control UI custom theme import feature
+  - Understanding how theme tokens map from Tweakcn to OpenClaw
+---
+
 # Tweakcn Custom Theme Import Design
 
 Status: approved in terminal on 2026-04-22
