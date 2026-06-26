@@ -1,3 +1,10 @@
+---
+title: Docs Guide
+summary: Documentation rules and authoring guidelines
+read_when:
+  - You are authoring or updating OpenClaw documentation
+  - You need to understand Mintlify linking rules or i18n translation flow
+---
 # Docs Guide
 
 This directory owns docs authoring, Mintlify link rules, and docs i18n policy.
