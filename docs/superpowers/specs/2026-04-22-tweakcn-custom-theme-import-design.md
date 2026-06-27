@@ -1,3 +1,11 @@
+---
+title: "Tweakcn Custom Theme Import Design"
+summary: "Design spec for importing custom Control UI themes from tweakcn."
+read_when:
+  - "Implementing custom theme support"
+  - "Modifying Control UI theme logic"
+---
+
 # Tweakcn Custom Theme Import Design
 
 Status: approved in terminal on 2026-04-22

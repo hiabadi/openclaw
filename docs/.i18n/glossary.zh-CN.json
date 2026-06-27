@@ -1,5 +1,13 @@
 [
   {
+    "source": "Docs Guide",
+    "target": "文档指南"
+  },
+  {
+    "source": "Tweakcn Custom Theme Import Design",
+    "target": "Tweakcn 自定义主题导入设计"
+  },
+  {
     "source": "OpenClaw",
     "target": "OpenClaw"
   },
