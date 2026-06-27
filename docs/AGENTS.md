@@ -1,3 +1,12 @@
+---
+title: "Docs Guide"
+summary: "Rules and guidelines for writing and formatting OpenClaw documentation."
+read_when:
+  - "Authoring new documentation"
+  - "Fixing Mintlify link errors"
+  - "Managing translation glossary entries"
+---
+
 # Docs Guide
 
 This directory owns docs authoring, Mintlify link rules, and docs i18n policy.
