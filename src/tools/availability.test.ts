@@ -47,6 +47,91 @@ describe("evaluateToolAvailability", () => {
     ).toStrictEqual([]);
   });
 
+  it("handles missing resolver or resolver returning false for available check", () => {
+    const descriptor: ToolDescriptor = {
+      ...baseDescriptor,
+      availability: {
+        kind: "config",
+        path: ["tools", "example"],
+        check: "available",
+      },
+    };
+
+    // missing resolver
+    expect(
+      evaluateToolAvailability({
+        descriptor,
+        context: {
+          config: { tools: { example: "some-value" } },
+        },
+      })
+    ).toEqual([
+      {
+        reason: "config-missing",
+        signal: { kind: "config", path: ["tools", "example"], check: "available" },
+        message: "Missing config path: tools.example",
+      },
+    ]);
+
+    // resolver returns false
+    expect(
+      evaluateToolAvailability({
+        descriptor,
+        context: {
+          config: { tools: { example: "some-value" } },
+          isConfigValueAvailable: () => false,
+        },
+      })
+    ).toEqual([
+      {
+        reason: "config-missing",
+        signal: { kind: "config", path: ["tools", "example"], check: "available" },
+        message: "Missing config path: tools.example",
+      },
+    ]);
+  });
+
+  it("handles context signal without values object", () => {
+    const descriptor: ToolDescriptor = {
+      ...baseDescriptor,
+      availability: { kind: "context", key: "channel", equals: "telegram" },
+    };
+
+    expect(evaluateToolAvailability({ descriptor })).toEqual([
+      {
+        reason: "context-mismatch",
+        signal: { kind: "context", key: "channel", equals: "telegram" },
+        message: "Context value did not match: channel",
+      },
+    ]);
+  });
+
+  it("handles anyOf containing empty inner arrays", () => {
+    const descriptor: ToolDescriptor = {
+      ...baseDescriptor,
+      availability: { anyOf: [{ allOf: [] }] },
+    };
+    expect(evaluateToolAvailability({ descriptor })).toEqual([
+      {
+        reason: "unsupported-signal",
+        message: "Empty availability allOf group",
+      },
+    ]);
+  });
+
+  it("handles invalid deep expressions in anyOf", () => {
+    const descriptor: ToolDescriptor = {
+      ...baseDescriptor,
+      availability: { anyOf: [{ invalid: true } as any] },
+    };
+    expect(evaluateToolAvailability({ descriptor })).toEqual([
+      {
+        reason: "unsupported-signal",
+        message: "Unsupported availability expression",
+      },
+    ]);
+  });
+
   it("returns deterministic diagnostics for missing signals", () => {
     const descriptor: ToolDescriptor = {
       ...baseDescriptor,
@@ -134,11 +219,18 @@ describe("evaluateToolAvailability", () => {
             },
           },
           env: { OPENAI_API_KEY: "set" },
-          isConfigValueAvailable: ({ value }) =>
-            isRecord(value) &&
-            value.source === "env" &&
-            value.provider === "default" &&
-            value.id === "OPENAI_API_KEY",
+          isConfigValueAvailable: ({ value, path, signal }) => {
+            // Include path and signal to hit 100% statement coverage in availability.ts lines 39-48
+            expect(path).toEqual(["models", "providers", "openai", "apiKey"]);
+            expect(signal.kind).toEqual("config");
+            expect(signal.check).toEqual("available");
+            return (
+              isRecord(value) &&
+              value.source === "env" &&
+              value.provider === "default" &&
+              value.id === "OPENAI_API_KEY"
+            );
+          },
         },
       }),
     ).toStrictEqual([]);
@@ -193,6 +285,152 @@ describe("evaluateToolAvailability", () => {
         },
       }),
     ).toStrictEqual([]);
+  });
+
+  it("rejects unsupported availability expressions at root", () => {
+    const descriptor: ToolDescriptor = {
+      ...baseDescriptor,
+      availability: { invalid: true } as any,
+    };
+    expect(evaluateToolAvailability({ descriptor })).toEqual([
+      {
+        reason: "unsupported-signal",
+        message: "Unsupported availability expression",
+      },
+    ]);
+  });
+
+  it("handles unsupported availability signal properly", () => {
+    const descriptor: ToolDescriptor = {
+      ...baseDescriptor,
+      availability: { kind: "unsupported-signal" } as any,
+    };
+    expect(evaluateToolAvailability({ descriptor })).toEqual([
+      {
+        reason: "unsupported-signal",
+        signal: { kind: "unsupported-signal" } as any,
+        message: "Unsupported availability signal",
+      },
+    ]);
+  });
+
+  it("handles empty arrays or objects in config with non-empty check", () => {
+    const descriptor: ToolDescriptor = {
+      ...baseDescriptor,
+      availability: { kind: "config", path: ["tools", "example"], check: "non-empty" },
+    };
+
+    expect(evaluateToolAvailability({ descriptor, context: { config: { tools: { example: [] } } } })).toEqual([
+      {
+        reason: "config-missing",
+        signal: { kind: "config", path: ["tools", "example"], check: "non-empty" },
+        message: "Missing config path: tools.example",
+      },
+    ]);
+
+    expect(evaluateToolAvailability({ descriptor, context: { config: { tools: { example: {} } } } })).toEqual([
+      {
+        reason: "config-missing",
+        signal: { kind: "config", path: ["tools", "example"], check: "non-empty" },
+        message: "Missing config path: tools.example",
+      },
+    ]);
+  });
+
+  it("handles non-string primitives with non-empty check", () => {
+    const descriptor: ToolDescriptor = {
+      ...baseDescriptor,
+      availability: { kind: "config", path: ["tools", "example"], check: "non-empty" },
+    };
+
+    expect(evaluateToolAvailability({ descriptor, context: { config: { tools: { example: 123 } } } })).toEqual([]);
+    expect(evaluateToolAvailability({ descriptor, context: { config: { tools: { example: true } } } })).toEqual([]);
+  });
+
+  it("handles missing config values with exists check", () => {
+    const descriptor: ToolDescriptor = {
+      ...baseDescriptor,
+      availability: { kind: "config", path: ["tools", "example"], check: "exists" },
+    };
+
+    expect(evaluateToolAvailability({ descriptor, context: { config: { tools: { example: 123 } } } })).toEqual([]);
+    expect(evaluateToolAvailability({ descriptor, context: { config: { tools: { example: null } } } })).toEqual([
+      {
+        reason: "config-missing",
+        signal: { kind: "config", path: ["tools", "example"], check: "exists" },
+        message: "Missing config path: tools.example",
+      },
+    ]);
+  });
+
+  it("handles empty strings with non-empty check", () => {
+    const descriptor: ToolDescriptor = {
+      ...baseDescriptor,
+      availability: { kind: "config", path: ["tools", "example"], check: "non-empty" },
+    };
+
+    expect(evaluateToolAvailability({ descriptor, context: { config: { tools: { example: "   " } } } })).toEqual([
+      {
+        reason: "config-missing",
+        signal: { kind: "config", path: ["tools", "example"], check: "non-empty" },
+        message: "Missing config path: tools.example",
+      },
+    ]);
+  });
+
+  it("handles context signal without equals specified", () => {
+    const descriptor: ToolDescriptor = {
+      ...baseDescriptor,
+      availability: { kind: "context", key: "channel" },
+    };
+
+    expect(evaluateToolAvailability({ descriptor, context: { values: { channel: "telegram" } } })).toEqual([]);
+    expect(evaluateToolAvailability({ descriptor, context: { values: { } } })).toEqual([
+      {
+        reason: "context-mismatch",
+        signal: { kind: "context", key: "channel" },
+        message: "Missing context value: channel",
+      },
+    ]);
+  });
+
+  it("rejects unsupported availability expressions within arrays", () => {
+    const descriptor: ToolDescriptor = {
+      ...baseDescriptor,
+      availability: { allOf: [{ invalid: true } as any] },
+    };
+    expect(evaluateToolAvailability({ descriptor })).toEqual([
+      {
+        reason: "unsupported-signal",
+        message: "Unsupported availability expression",
+      },
+    ]);
+  });
+
+  it("rejects empty allOf arrays", () => {
+    const descriptor: ToolDescriptor = {
+      ...baseDescriptor,
+      availability: { allOf: [] },
+    };
+    expect(evaluateToolAvailability({ descriptor })).toEqual([
+      {
+        reason: "unsupported-signal",
+        message: "Empty availability allOf group",
+      },
+    ]);
+  });
+
+  it("rejects empty anyOf arrays", () => {
+    const descriptor: ToolDescriptor = {
+      ...baseDescriptor,
+      availability: { anyOf: [] },
+    };
+    expect(evaluateToolAvailability({ descriptor })).toEqual([
+      {
+        reason: "unsupported-signal",
+        message: "Empty availability anyOf group",
+      },
+    ]);
   });
 
   it("supports anyOf availability expressions", () => {
