@@ -5,6 +5,13 @@ import {
 } from "openclaw/plugin-sdk/string-coerce-runtime";
 import type { AzAccessToken, AzAccount } from "./shared.js";
 import { COGNITIVE_SERVICES_RESOURCE } from "./shared.js";
+import { resolveWindowsSpawnProgram, materializeWindowsSpawnProgram } from "openclaw/plugin-sdk/windows-spawn";
+
+function buildAzInvocation(args: string[]) {
+  // SECURITY: CWE-78 — Prevent command injection by avoiding shell: true on Windows
+  const program = resolveWindowsSpawnProgram({ command: "az", allowShellFallback: false });
+  return materializeWindowsSpawnProgram(program, args);
+}
 
 function summarizeAzErrorMessage(raw: string): string {
   const trimmed = raw.trim();
@@ -42,26 +49,30 @@ function buildAzCommandError(error: Error, stderr: string, stdout: string): Erro
 }
 
 export function execAz(args: string[]): string {
+  const invocation = buildAzInvocation(args);
   return (
     normalizeOptionalString(
-      execFileSync("az", args, {
+      execFileSync(invocation.command, invocation.argv, {
         encoding: "utf-8",
         timeout: 30_000,
-        shell: process.platform === "win32",
+        shell: invocation.shell,
+        windowsHide: invocation.windowsHide,
       }),
     ) ?? ""
   );
 }
 
 async function execAzAsync(args: string[]): Promise<string> {
+  const invocation = buildAzInvocation(args);
   return await new Promise<string>((resolve, reject) => {
     execFile(
-      "az",
-      args,
+      invocation.command,
+      invocation.argv,
       {
         encoding: "utf-8",
         timeout: 30_000,
-        shell: process.platform === "win32",
+        shell: invocation.shell,
+        windowsHide: invocation.windowsHide,
       },
       (error, stdout, stderr) => {
         if (error) {
@@ -150,9 +161,11 @@ export async function azLoginDeviceCodeWithOptions(params: {
       ...(params.tenantId ? ["--tenant", params.tenantId] : []),
       ...(params.allowNoSubscriptions ? ["--allow-no-subscriptions"] : []),
     ];
-    const child = spawn("az", args, {
+    const invocation = buildAzInvocation(args);
+    const child = spawn(invocation.command, invocation.argv, {
       stdio: ["inherit", "pipe", "pipe"],
-      shell: process.platform === "win32",
+      shell: invocation.shell,
+      windowsHide: invocation.windowsHide,
     });
     const stdoutChunks: string[] = [];
     const stderrChunks: string[] = [];
