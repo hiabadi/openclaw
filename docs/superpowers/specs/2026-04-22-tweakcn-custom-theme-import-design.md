@@ -1,3 +1,11 @@
+---
+title: "Tweakcn Custom Theme Import Design"
+summary: "Design specification for importing and applying browser-local tweakcn custom themes in the Control UI."
+read_when:
+  - "Implementing the custom theme import feature"
+  - "Reviewing UI theme persistence and token mapping"
+---
+
 # Tweakcn Custom Theme Import Design
 
 Status: approved in terminal on 2026-04-22
