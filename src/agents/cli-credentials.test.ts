@@ -35,7 +35,8 @@ function getAddGenericPasswordCall() {
     ([binary, args]) =>
       String(binary) === "security" &&
       Array.isArray(args) &&
-      (args as unknown[]).map(String).includes("add-generic-password"),
+       // perf: avoid intermediate array allocation with .some()
+      (args as unknown[]).some((arg) => String(arg) === "add-generic-password"),
   );
 }
 
