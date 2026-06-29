@@ -1,3 +1,12 @@
+---
+title: Tweakcn Custom Theme Import Design
+summary: Design specification for importing and persisting single custom UI themes from tweakcn URLs within the browser.
+read_when:
+  - Implementing the tweakcn custom theme import feature
+  - Working on the browser-local UI settings and persistence model
+  - Modifying the Control UI theme runtime application
+---
+
 # Tweakcn Custom Theme Import Design
 
 Status: approved in terminal on 2026-04-22
