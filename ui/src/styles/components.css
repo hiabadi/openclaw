@@ -2048,6 +2048,11 @@
   border-color: var(--border-strong);
 }
 
+.list-item-clickable:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
 .list-item-selected {
   border-color: var(--accent);
   box-shadow: var(--focus-ring);
