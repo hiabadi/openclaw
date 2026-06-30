@@ -1,3 +1,12 @@
+---
+title: "Design Spec: Custom Theme Import"
+summary: "Design specification for importing and resolving tweakcn custom UI themes."
+read_when:
+  - You are implementing the tweakcn custom theme import feature
+  - You are adding new custom CSS tokens to the OpenClaw Control UI
+  - You are troubleshooting custom theme persistence or fallback behavior
+---
+
 # Tweakcn Custom Theme Import Design
 
 Status: approved in terminal on 2026-04-22
