@@ -1,3 +1,11 @@
+---
+title: "Agent Contribution Rules"
+summary: "Rules for modifying documentation, generating links, and translating content in OpenClaw."
+read_when:
+  - You are authoring or updating markdown documentation
+  - You are fixing Mintlify link errors or anchor routing issues
+  - You are translating documents or modifying i18n glossaries
+---
 # Docs Guide
 
 This directory owns docs authoring, Mintlify link rules, and docs i18n policy.

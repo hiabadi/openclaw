@@ -950,5 +950,13 @@
   {
     "source": "ACP agents setup",
     "target": "ACP Agents 设置"
+  },
+  {
+    "source": "Agent Contribution Rules",
+    "target": "代理贡献规则"
+  },
+  {
+    "source": "Design Spec: Custom Theme Import",
+    "target": "设计规范：自定义主题导入"
   }
 ]
