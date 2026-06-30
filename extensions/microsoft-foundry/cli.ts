@@ -3,6 +3,10 @@ import {
   normalizeOptionalString,
   normalizeStringifiedOptionalString,
 } from "openclaw/plugin-sdk/string-coerce-runtime";
+import {
+  materializeWindowsSpawnProgram,
+  resolveWindowsSpawnProgram,
+} from "openclaw/plugin-sdk/windows-spawn";
 import type { AzAccessToken, AzAccount } from "./shared.js";
 import { COGNITIVE_SERVICES_RESOURCE } from "./shared.js";
 
@@ -42,12 +46,14 @@ function buildAzCommandError(error: Error, stderr: string, stdout: string): Erro
 }
 
 export function execAz(args: string[]): string {
+  const program = resolveWindowsSpawnProgram({ command: "az", allowShellFallback: false });
+  const invocation = materializeWindowsSpawnProgram(program, args);
   return (
     normalizeOptionalString(
-      execFileSync("az", args, {
+      execFileSync(invocation.command, invocation.argv, {
         encoding: "utf-8",
         timeout: 30_000,
-        shell: process.platform === "win32",
+        windowsHide: invocation.windowsHide,
       }),
     ) ?? ""
   );
@@ -55,13 +61,15 @@ export function execAz(args: string[]): string {
 
 async function execAzAsync(args: string[]): Promise<string> {
   return await new Promise<string>((resolve, reject) => {
+    const program = resolveWindowsSpawnProgram({ command: "az", allowShellFallback: false });
+    const invocation = materializeWindowsSpawnProgram(program, args);
     execFile(
-      "az",
-      args,
+      invocation.command,
+      invocation.argv,
       {
         encoding: "utf-8",
         timeout: 30_000,
-        shell: process.platform === "win32",
+        windowsHide: invocation.windowsHide,
       },
       (error, stdout, stderr) => {
         if (error) {
@@ -150,9 +158,11 @@ export async function azLoginDeviceCodeWithOptions(params: {
       ...(params.tenantId ? ["--tenant", params.tenantId] : []),
       ...(params.allowNoSubscriptions ? ["--allow-no-subscriptions"] : []),
     ];
-    const child = spawn("az", args, {
+    const program = resolveWindowsSpawnProgram({ command: "az", allowShellFallback: false });
+    const invocation = materializeWindowsSpawnProgram(program, args);
+    const child = spawn(invocation.command, invocation.argv, {
       stdio: ["inherit", "pipe", "pipe"],
-      shell: process.platform === "win32",
+      windowsHide: invocation.windowsHide,
     });
     const stdoutChunks: string[] = [];
     const stderrChunks: string[] = [];
