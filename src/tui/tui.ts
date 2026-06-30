@@ -18,6 +18,10 @@ import { registerUncaughtExceptionHandler } from "../infra/unhandled-rejections.
 import { setConsoleSubsystemFilter } from "../logging/console.js";
 import { loggingState } from "../logging/state.js";
 import {
+  materializeWindowsSpawnProgram,
+  resolveWindowsSpawnProgram,
+} from "../plugin-sdk/windows-spawn.js";
+import {
   buildAgentMainSessionKey,
   normalizeAgentId,
   normalizeMainKey,
@@ -116,16 +120,6 @@ export function resolveLocalAuthCliInvocation(params?: {
   return hasDistEntry || !hasRunNodeScript
     ? { command, args: [wrapperPath, "models", "auth", "login"] }
     : { command, args: [runNodePath, "models", "auth", "login"] };
-}
-
-export function resolveLocalAuthSpawnOptions(params: {
-  command: string;
-  platform?: NodeJS.Platform;
-}): { shell?: true } {
-  const platform = params.platform ?? process.platform;
-  return platform === "win32" && /\.(cmd|bat)$/iu.test(params.command.trim())
-    ? { shell: true }
-    : {};
 }
 
 export function resolveLocalAuthSpawnCwd(params: { args: string[]; defaultCwd?: string }): string {
@@ -992,11 +986,29 @@ export async function runTui(opts: RunTuiOptions): Promise<TuiResult> {
                   }
                 }
 
-                const child = spawn(command, args, {
+                let finalCommand = command;
+                let finalArgs = args;
+                let extraSpawnOptions: Parameters<typeof spawn>[2] = {};
+
+                if (process.platform === "win32") {
+                  const program = resolveWindowsSpawnProgram({
+                    command,
+                    allowShellFallback: false,
+                  });
+                  const invocation = materializeWindowsSpawnProgram(program, args);
+                  finalCommand = invocation.command;
+                  finalArgs = invocation.argv;
+                  extraSpawnOptions = {
+                    shell: invocation.shell,
+                    windowsHide: invocation.windowsHide,
+                  };
+                }
+
+                const child = spawn(finalCommand, finalArgs, {
                   cwd: resolveLocalAuthSpawnCwd({ args, defaultCwd: process.cwd() }),
                   env: process.env,
                   stdio: "inherit",
-                  ...resolveLocalAuthSpawnOptions({ command }),
+                  ...extraSpawnOptions,
                 });
                 child.once("error", reject);
                 child.once("exit", (exitCode, signal) => {
