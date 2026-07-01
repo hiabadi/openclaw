@@ -1,3 +1,10 @@
+---
+title: Docs Guide
+summary: Rules for authoring and internationalizing Mintlify docs
+read_when:
+  - Modifying files in the docs directory
+---
+
 # Docs Guide
 
 This directory owns docs authoring, Mintlify link rules, and docs i18n policy.
