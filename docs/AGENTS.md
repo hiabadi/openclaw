@@ -1,3 +1,9 @@
+---
+title: "AGENTS.md"
+summary: "Internal Docs Guide for OpenClaw"
+read_when:
+  - "Authoring internal docs"
+---
 # Docs Guide
 
 This directory owns docs authoring, Mintlify link rules, and docs i18n policy.
