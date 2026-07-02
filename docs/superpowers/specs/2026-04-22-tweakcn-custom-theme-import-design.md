@@ -1,3 +1,10 @@
+---
+title: "Tweakcn Custom Theme Import Design"
+summary: "Specs for Tweakcn Custom Theme Import Design"
+read_when:
+  - "Implementing Tweakcn custom theme import"
+---
+
 # Tweakcn Custom Theme Import Design
 
 Status: approved in terminal on 2026-04-22
