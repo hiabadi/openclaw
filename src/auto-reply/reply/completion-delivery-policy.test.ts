@@ -52,6 +52,9 @@ describe("completion delivery policy", () => {
     { to: "dm:U123", expected: "direct" },
     { to: "direct:U123", expected: "direct" },
     { to: "user:U123", expected: "direct" },
+    { to: undefined, expected: "unknown" },
+    { to: "", expected: "unknown" },
+    { to: "unknown:target", expected: "unknown" },
   ] as const)("falls back to origin target prefix $to", ({ to, expected }) => {
     expect(
       resolveCompletionChatType({
