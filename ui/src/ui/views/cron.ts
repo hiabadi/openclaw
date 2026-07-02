@@ -1518,7 +1518,18 @@ function renderJob(job: CronJob, props: CronProps) {
     action();
   };
   return html`
-    <div class=${itemClass} @click=${() => props.onLoadRuns(job.id)}>
+    <div
+      role="button"
+      tabindex="0"
+      class=${itemClass}
+      @click=${() => props.onLoadRuns(job.id)}
+      @keydown=${(e: KeyboardEvent) => {
+        if (e.key === "Enter" || e.key === " ") {
+          if (e.key === " ") e.preventDefault();
+          props.onLoadRuns(job.id);
+        }
+      }}
+    >
       <div class="cron-job-header">
         <div class="list-main">
           <div class="list-title">${job.name}</div>
