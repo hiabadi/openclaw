@@ -127,7 +127,8 @@ describe("signal groups schema", () => {
     });
 
     expect(
-      issues.map((issue) => issue.path.join(".")).some((entry) => entry.startsWith("groups")),
+      // perf: avoid O(n) array allocation by combining map and some
+      issues.some((issue) => issue.path.join(".").startsWith("groups")),
     ).toBe(true);
   });
 });
