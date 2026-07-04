@@ -2048,6 +2048,12 @@
   border-color: var(--border-strong);
 }
 
+.list-item-clickable:focus-visible,
+.cron-job:focus-visible {
+  box-shadow: var(--focus-ring);
+  outline: none;
+}
+
 .list-item-selected {
   border-color: var(--accent);
   box-shadow: var(--focus-ring);

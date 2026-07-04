@@ -944,6 +944,11 @@ details.usage-filter-select summary::-webkit-details-marker,
   box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 12%, transparent);
 }
 
+.usage-hour-cell:focus-visible {
+  box-shadow: var(--focus-ring);
+  outline: none;
+}
+
 .usage-hour-cell.selected {
   border-color: color-mix(in srgb, var(--accent) 60%, transparent);
   box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 18%, transparent);
@@ -1041,6 +1046,11 @@ details.usage-filter-select summary::-webkit-details-marker,
 
 .daily-bar-wrapper:hover .daily-bar {
   transform: translateY(-1px);
+}
+
+.daily-bar-wrapper:focus-visible {
+  box-shadow: var(--focus-ring);
+  outline: none;
 }
 
 .daily-bar--stacked {
@@ -1242,6 +1252,11 @@ details.usage-filter-select summary::-webkit-details-marker,
   transform: translateY(-1px);
   border-color: color-mix(in srgb, var(--accent) 22%, var(--border));
   box-shadow: 0 8px 18px color-mix(in srgb, black 12%, transparent);
+}
+
+.session-bar-row:focus-visible {
+  box-shadow: var(--focus-ring);
+  outline: none;
 }
 
 .session-bar-row.selected {
