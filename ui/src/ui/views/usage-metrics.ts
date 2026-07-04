@@ -411,10 +411,19 @@ function renderUsageMosaic(
               const selected = selectedHours.includes(hour);
               return html`
                 <div
+                  role="button"
+                  tabindex="0"
                   class="usage-hour-cell ${selected ? "selected" : ""}"
                   style="background: ${bg}; border-color: ${border};"
                   title="${title}"
                   @click=${(e: MouseEvent) => onSelectHour(hour, e.shiftKey)}
+                  @keydown=${(e: KeyboardEvent) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      // a11y: WCAG 2.1.1 Keyboard operable
+                      onSelectHour(hour, e.shiftKey);
+                    }
+                  }}
                 ></div>
               `;
             })}

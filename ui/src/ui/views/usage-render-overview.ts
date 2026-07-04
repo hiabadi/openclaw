@@ -815,8 +815,17 @@ function renderSessionsCard(
     const meta = buildSessionMeta(s);
     return html`
       <div
+        role="button"
+        tabindex="0"
         class="session-bar-row ${isSelected ? "selected" : ""}"
         @click=${(e: MouseEvent) => onSelectSession(s.key, e.shiftKey)}
+        @keydown=${(e: KeyboardEvent) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            // a11y: WCAG 2.1.1 Keyboard operable
+            onSelectSession(s.key, e.shiftKey);
+          }
+        }}
         title="${s.key}"
       >
         <div class="session-bar-label">
