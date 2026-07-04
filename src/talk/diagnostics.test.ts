@@ -91,4 +91,75 @@ describe("talk diagnostics", () => {
     });
     expect(JSON.stringify(diagnostic.event)).not.toContain("private transcript");
   });
+
+  it("handles null/undefined payloads and properties without throwing", () => {
+    // 1. null payload
+    const eventNullPayload: any = {
+      sessionId: "session-1",
+      turnId: "turn-1",
+      type: "input.audio.delta",
+      mode: "realtime",
+      transport: "gateway-relay",
+      brain: "agent-consult",
+      provider: "openai",
+      payload: null
+    };
+
+    let result = createTalkDiagnosticEvent(eventNullPayload);
+    expect(result.durationMs).toBeUndefined();
+    expect(result.byteLength).toBeUndefined();
+
+    // 2. undefined payload
+    const eventUndefPayload: any = {
+      sessionId: "session-1",
+      turnId: "turn-1",
+      type: "input.audio.delta",
+      mode: "realtime",
+      transport: "gateway-relay",
+      brain: "agent-consult",
+      provider: "openai",
+      payload: undefined
+    };
+    result = createTalkDiagnosticEvent(eventUndefPayload);
+    expect(result.durationMs).toBeUndefined();
+
+    // 3. invalid number values in payload
+    const eventInvalidNums: any = {
+      sessionId: "session-1",
+      turnId: "turn-1",
+      type: "input.audio.delta",
+      mode: "realtime",
+      transport: "gateway-relay",
+      brain: "agent-consult",
+      provider: "openai",
+      payload: {
+        durationMs: "not a number",
+        latencyMs: NaN,
+        elapsedMs: -5,
+        byteLength: Infinity,
+        audioBytes: null
+      }
+    };
+    result = createTalkDiagnosticEvent(eventInvalidNums);
+    expect(result.durationMs).toBeUndefined();
+    expect(result.byteLength).toBeUndefined();
+
+    // 4. valid number values
+    const eventValidNums: any = {
+      sessionId: "session-1",
+      turnId: "turn-1",
+      type: "input.audio.delta",
+      mode: "realtime",
+      transport: "gateway-relay",
+      brain: "agent-consult",
+      provider: "openai",
+      payload: {
+        latencyMs: 150, // durationMs is missing, should pick latencyMs
+        audioBytes: 1024 // byteLength is missing, should pick audioBytes
+      }
+    };
+    result = createTalkDiagnosticEvent(eventValidNums);
+    expect(result.durationMs).toBe(150);
+    expect(result.byteLength).toBe(1024);
+  });
 });
