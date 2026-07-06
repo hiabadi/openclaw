@@ -107,6 +107,20 @@ function resolveProviderApiKeyConfig(provider: string): ProviderApiKeyConfig {
   };
 }
 
+/**
+ * Collect and deduplicate API keys for a given model provider from the environment.
+ *
+ * Looks up keys in priority order: a live single override, a comma/semicolon-separated
+ * list variable, the primary key variable, prefixed numbered variables, and provider fallbacks.
+ *
+ * @param provider - The normalized or raw provider ID (e.g., 'openai' or 'anthropic').
+ * @param options - Optional context including the environment object and provider-specific fallback env vars.
+ * @returns A deduplicated array of resolved API keys.
+ *
+ * @example
+ * const keys = collectProviderApiKeys("anthropic", { env: process.env });
+ * // keys === ['sk-ant-1', 'sk-ant-2']
+ */
 export function collectProviderApiKeys(
   provider: string,
   options: CollectProviderApiKeysOptions = {},
