@@ -88,10 +88,9 @@ describe("spawnLspServerProcess Windows .cmd shim handling", () => {
     spawnLspServerProcess({ command: "typescript-language-server", args: ["--stdio"] });
 
     const resolveParams = resolveWindowsSpawnProgramMock.mock.calls.at(0)?.[0] as
-      | { env?: Record<string, string>; allowShellFallback?: boolean }
+      | { env?: Record<string, string> }
       | undefined;
     expect(resolveParams?.env).toBe(sanitizedEnv);
-    expect(resolveParams?.allowShellFallback).toBe(true);
   });
 
   it("passes materialized invocation to spawn with the sanitized env", async () => {

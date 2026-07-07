@@ -71,10 +71,10 @@ function delay(ms: number): Promise<void> {
 
 export function spawnLspServerProcess(config: StdioMcpServerLaunchConfig): ChildProcess {
   const mergedEnv = sanitizeHostExecEnv({ baseEnv: process.env, overrides: config.env ?? null });
+  // SECURITY: CWE-78 — Removing shell fallback to prevent command injection
   const program = resolveWindowsSpawnProgram({
     command: config.command,
     env: mergedEnv,
-    allowShellFallback: true,
   });
   const invocation = materializeWindowsSpawnProgram(program, config.args ?? []);
   return spawn(invocation.command, invocation.argv, {
