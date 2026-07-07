@@ -27,26 +27,4 @@ describe("resolveWindowsSpawnProgram", () => {
     ).toThrow(/without shell execution/);
   });
 
-  it("only returns shell fallback when explicitly opted in", async () => {
-    const dir = await createTempDir("openclaw-windows-spawn-test-");
-    const shimPath = path.join(dir, "wrapper.cmd");
-    await writeFile(shimPath, "@ECHO off\r\necho wrapper\r\n", "utf8");
-
-    const resolved = resolveWindowsSpawnProgram({
-      command: shimPath,
-      platform: "win32",
-      env: { PATH: dir, PATHEXT: ".CMD;.EXE;.BAT" },
-      execPath: "C:\\node\\node.exe",
-      allowShellFallback: true,
-    });
-    const invocation = materializeWindowsSpawnProgram(resolved, ["--cwd", "C:\\safe & calc.exe"]);
-
-    expect(invocation).toEqual({
-      command: shimPath,
-      argv: ["--cwd", "C:\\safe & calc.exe"],
-      resolution: "shell-fallback",
-      shell: true,
-      windowsHide: undefined,
-    });
-  });
 });

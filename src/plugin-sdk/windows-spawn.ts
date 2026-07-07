@@ -41,13 +41,8 @@ export type ResolveWindowsSpawnProgramParams = {
   env?: NodeJS.ProcessEnv;
   execPath?: string;
   packageName?: string;
-  /** Trusted compatibility escape hatch for callers that intentionally accept shell-mediated wrapper execution. */
-  allowShellFallback?: boolean;
 };
-export type ResolveWindowsSpawnProgramCandidateParams = Omit<
-  ResolveWindowsSpawnProgramParams,
-  "allowShellFallback"
->;
+export type ResolveWindowsSpawnProgramCandidateParams = ResolveWindowsSpawnProgramParams;
 
 function isFilePath(candidate: string): boolean {
   try {
@@ -265,7 +260,6 @@ export function resolveWindowsSpawnProgramCandidate(
 /** Apply shell-fallback policy when Windows wrapper resolution could not find a direct entrypoint. */
 export function applyWindowsSpawnProgramPolicy(params: {
   candidate: WindowsSpawnProgramCandidate;
-  allowShellFallback?: boolean;
 }): WindowsSpawnProgram {
   if (params.candidate.resolution !== "unresolved-wrapper") {
     return {
@@ -273,14 +267,6 @@ export function applyWindowsSpawnProgramPolicy(params: {
       leadingArgv: params.candidate.leadingArgv,
       resolution: params.candidate.resolution,
       windowsHide: params.candidate.windowsHide,
-    };
-  }
-  if (params.allowShellFallback === true) {
-    return {
-      command: params.candidate.command,
-      leadingArgv: [],
-      resolution: "shell-fallback",
-      shell: true,
     };
   }
   throw new Error(
@@ -295,7 +281,6 @@ export function resolveWindowsSpawnProgram(
   const candidate = resolveWindowsSpawnProgramCandidate(params);
   return applyWindowsSpawnProgramPolicy({
     candidate,
-    allowShellFallback: params.allowShellFallback,
   });
 }
 
