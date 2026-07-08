@@ -33,6 +33,10 @@ import { editorTheme, theme } from "./theme/theme.js";
 import type { TuiBackend } from "./tui-backend.js";
 import { createCommandHandlers } from "./tui-command-handlers.js";
 import { createEventHandlers } from "./tui-event-handlers.js";
+import {
+  materializeWindowsSpawnProgram,
+  resolveWindowsSpawnProgram,
+} from "../plugin-sdk/windows-spawn.js";
 import { formatTokens } from "./tui-formatters.js";
 import {
   buildTuiLastSessionScopeKey,
@@ -116,16 +120,6 @@ export function resolveLocalAuthCliInvocation(params?: {
   return hasDistEntry || !hasRunNodeScript
     ? { command, args: [wrapperPath, "models", "auth", "login"] }
     : { command, args: [runNodePath, "models", "auth", "login"] };
-}
-
-export function resolveLocalAuthSpawnOptions(params: {
-  command: string;
-  platform?: NodeJS.Platform;
-}): { shell?: true } {
-  const platform = params.platform ?? process.platform;
-  return platform === "win32" && /\.(cmd|bat)$/iu.test(params.command.trim())
-    ? { shell: true }
-    : {};
 }
 
 export function resolveLocalAuthSpawnCwd(params: { args: string[]; defaultCwd?: string }): string {
@@ -992,11 +986,17 @@ export async function runTui(opts: RunTuiOptions): Promise<TuiResult> {
                   }
                 }
 
-                const child = spawn(command, args, {
+                const program = resolveWindowsSpawnProgram({
+                  command,
+                  allowShellFallback: false,
+                });
+                const invocation = materializeWindowsSpawnProgram(program, args);
+                const child = spawn(invocation.command, invocation.argv, {
                   cwd: resolveLocalAuthSpawnCwd({ args, defaultCwd: process.cwd() }),
                   env: process.env,
                   stdio: "inherit",
-                  ...resolveLocalAuthSpawnOptions({ command }),
+                  shell: invocation.shell,
+                  windowsHide: invocation.windowsHide,
                 });
                 child.once("error", reject);
                 child.once("exit", (exitCode, signal) => {

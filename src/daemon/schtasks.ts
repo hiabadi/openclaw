@@ -1,5 +1,9 @@
 import { spawn, spawnSync } from "node:child_process";
 import fs from "node:fs/promises";
+import {
+  materializeWindowsSpawnProgram,
+  resolveWindowsSpawnProgram,
+} from "../plugin-sdk/windows-spawn.js";
 import path from "node:path";
 import { isGatewayArgv } from "../infra/gateway-process-argv.js";
 import { findVerifiedGatewayListenerPidsOnPortSync } from "../infra/gateway-processes.js";
@@ -339,9 +343,15 @@ async function launchFallbackTaskScript(env: GatewayServiceEnv): Promise<void> {
     return;
   }
 
-  const child = spawn("cmd.exe", ["/d", "/c", scriptPath], {
+  const program = resolveWindowsSpawnProgram({
+    command: scriptPath,
+    allowShellFallback: false,
+  });
+  const invocation = materializeWindowsSpawnProgram(program, []);
+  const child = spawn(invocation.command, invocation.argv, {
     detached: true,
     stdio: "ignore",
+    shell: invocation.shell,
     windowsHide: true,
   });
   child.unref();

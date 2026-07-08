@@ -1,6 +1,10 @@
 import { spawn } from "node:child_process";
 import { randomUUID } from "node:crypto";
 import fs from "node:fs";
+import {
+  materializeWindowsSpawnProgram,
+  resolveWindowsSpawnProgram,
+} from "../plugin-sdk/windows-spawn.js";
 import path from "node:path";
 import { quoteCmdScriptArg } from "../daemon/cmd-argv.js";
 import { resolveGatewayWindowsTaskName } from "../daemon/constants.js";
@@ -90,9 +94,15 @@ export function relaunchGatewayScheduledTask(env: NodeJS.ProcessEnv = process.en
       })}\r\n`,
       "utf8",
     );
-    const child = spawn("cmd.exe", ["/d", "/s", "/c", quotedScriptPath], {
+    const program = resolveWindowsSpawnProgram({
+      command: scriptPath,
+      allowShellFallback: false,
+    });
+    const invocation = materializeWindowsSpawnProgram(program, []);
+    const child = spawn(invocation.command, invocation.argv, {
       detached: true,
       stdio: "ignore",
+      shell: invocation.shell,
       windowsHide: true,
     });
     child.unref();
